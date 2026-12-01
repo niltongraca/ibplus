@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Printer, Ticket } from "lucide-react";
@@ -21,6 +22,7 @@ interface TicketEvent {
 interface TicketDetail {
   id: string;
   code: string;
+  qrDataUrl: string | null;
   holderName: string | null;
   holderEmail: string | null;
   price: number;
@@ -142,12 +144,35 @@ export default function BilhetePage() {
           </div>
 
           <div className="my-5 text-center">
-            <p className="text-xs uppercase tracking-widest mb-1" style={{ color: "var(--text-muted)" }}>Código</p>
+            <p className="text-xs uppercase tracking-widest mb-3" style={{ color: "var(--text-muted)" }}>
+              Código QR — apresente na entrada
+            </p>
+            {ticket.qrDataUrl ? (
+              <div className="flex justify-center mb-3">
+                <Image
+                  src={ticket.qrDataUrl}
+                  alt={`Código QR do bilhete ${ticket.code}`}
+                  width={180}
+                  height={180}
+                  unoptimized
+                  priority
+                  className="rounded-lg border p-1"
+                  style={{ borderColor: "var(--border-color)", backgroundColor: "#ffffff" }}
+                />
+              </div>
+            ) : (
+              <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>
+                QR indisponível — use o código abaixo.
+              </p>
+            )}
             <p
               className="font-mono text-2xl font-bold tracking-tight"
               style={{ color: "var(--text-primary)" }}
             >
               {ticket.code}
+            </p>
+            <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
+              Pode igualmente introduzir este código no check-in.
             </p>
           </div>
 
