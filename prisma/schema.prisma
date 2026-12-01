@@ -48,6 +48,10 @@ model User {
   companyId    String?
   company      Company?    @relation(fields: [companyId], references: [id])
 
+  // Identidade Google ligada explicitamente (senha confirmada pelo utilizador).
+  // Nunca se associa uma conta existente apenas por email.
+  googleSub    String?     @unique
+
   resetToken        String?
   resetTokenExpires DateTime?
   tokenVersion      Int       @default(0)

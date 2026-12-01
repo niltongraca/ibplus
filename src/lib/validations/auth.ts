@@ -8,6 +8,14 @@ export const loginSchema = z.object({
 
 export type LoginInput = z.infer<typeof loginSchema>;
 
+// --- Ligar conta local existente a um login Google ---
+// O email vem do token assinado da Google; o cliente envia só a senha local.
+export const googleLinkSchema = z.object({
+  password: z.string().min(1, "Confirme a sua senha.").max(200, "A senha excede 200 caracteres."),
+});
+
+export type GoogleLinkInput = z.infer<typeof googleLinkSchema>;
+
 // --- Alterar senha (autenticado) ---
 export const changePasswordSchema = z
   .object({
