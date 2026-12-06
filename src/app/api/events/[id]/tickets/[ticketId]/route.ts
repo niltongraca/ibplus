@@ -6,6 +6,7 @@ import { logAction } from "@/lib/audit";
 import { requireDelete, requireWrite } from "@/lib/permissions";
 import { parseBody } from "@/lib/validations/helpers";
 import { ticketUpdateSchema } from "@/lib/validations/events";
+import { ticketQrDataUrl } from "@/lib/ticketQr";
 
 async function getScopedTicket(eventId: string, ticketId: string, companyId: string) {
   return prisma.eventTicket.findFirst({
@@ -42,10 +43,20 @@ export async function GET(
     });
     if (!ticket) return NextResponse.json({ error: "Bilhete não encontrado." }, { status: 404 });
 
+    // O QR é gerado no servidor (a lib `qrcode` é Node-only). Se falhar, o
+    // bilhete continua utilizável pelo código em texto.
+    let qrDataUrl: string | null = null;
+    try {
+      qrDataUrl = await ticketQrDataUrl(ticket.code);
+    } catch {
+      qrDataUrl = null;
+    }
+
     return NextResponse.json({
       ticket: {
         id: ticket.id,
         code: ticket.code,
+        qrDataUrl,
         holderName: ticket.holderName,
         holderEmail: ticket.holderEmail,
         holderPhone: ticket.holderPhone,

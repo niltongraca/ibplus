@@ -17,6 +17,7 @@ import {
 import { DataTable, type Column } from "@/components/ui/DataTable";
 import Pagination from "@/components/Pagination";
 import { apiFetch } from "@/lib/api";
+import { parseTicketCodePayload } from "@/lib/ticketCodes";
 import { toNumber } from "@/lib/money";
 import { formatCurrency, formatDateTime } from "@/lib/utils";
 import { EVENT_CATEGORY_LABELS, TICKET_KIND_LABELS, TICKET_STATUS_LABELS, TICKET_STATUS_BADGES } from "@/config/events";
@@ -669,12 +670,18 @@ export function CheckinTab({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    // Aceita o texto do QR (código simples) ou um URL lido pelo scanner.
+    const parsedCode = parseTicketCodePayload(code);
+    if (!parsedCode) {
+      setResult({ ok: false, message: "Código de bilhete inválido." });
+      return;
+    }
     setLoading(true);
     setResult(null);
     try {
       await apiFetch<{ success: true }>(
         "/api/events/checkin",
-        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code.trim() }) }
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: parsedCode }) }
       );
       setResult({ ok: true, message: "Check-in efetuado com sucesso!" });
       setCode("");
@@ -694,7 +701,7 @@ export function CheckinTab({
         <div>
           <h3 className="text-sm font-semibold mb-1" style={{ color: "var(--text-primary)" }}>Verificação à porta</h3>
           <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-            Verifique o código do bilhete na entrada. A validação funciona por código único, sem depender do evento.
+            Leia o QR code ou introduza o código do bilhete. A validação funciona por código único, sem depender do evento.
           </p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-3">

@@ -16,6 +16,9 @@ const API_PUBLIC_PREFIXES = [
   "/api/auth/register",
   "/api/auth/forgot-password",
   "/api/auth/reset-password",
+  // Login com Google (OAuth 2.0 + PKCE): navegação de topo protegida por
+  // state/cookies temporários; o callback troca o code e cria a sessão JWT.
+  "/api/auth/google",
   "/api/company/invite/info",
   "/api/contact",
   "/api/content",

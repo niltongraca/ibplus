@@ -7,6 +7,7 @@ import { requireWrite } from "@/lib/permissions";
 import { parseBody } from "@/lib/validations/helpers";
 import { registrationDecisionSchema } from "@/lib/validations/events";
 import { generateTicketCode } from "@/lib/events";
+import { ticketQrDataUrl } from "@/lib/ticketQr";
 import {
   deleteRegistrationProof,
   getReservedByTicketType,
@@ -26,6 +27,10 @@ class DecisionError extends Error {
     super(message);
   }
 }
+
+// Emails muito grandes (centenas de bilhetes) são rejeitados por alguns
+// servidores; os restantes seguem em texto, com o mesmo valor para check-in.
+const MAX_QR_PER_EMAIL = 20;
 
 const ACTION_LABELS = {
   APROVAR: "aprovada",
@@ -79,6 +84,7 @@ export async function PATCH(
 
     const now = new Date();
     let ticketsCreated = 0;
+    let issuedCodes: string[] = [];
 
     try {
       await prisma.$transaction(
@@ -135,6 +141,7 @@ export async function PATCH(
 
             const created = await tx.eventTicket.createManyAndReturn({ data: ticketData });
             ticketsCreated = created.length;
+            issuedCodes = created.map((ticket) => ticket.code);
           }
 
           await tx.eventRegistration.update({
@@ -160,6 +167,21 @@ export async function PATCH(
       await deleteRegistrationProof(registration.proofUrl);
     }
 
+    // QR em data-URL no email de aprovação. A lib `qrcode` é Node-only, por
+    // isso corre no servidor; falha de geração não impede o envio do email.
+    let ticketQrCodes: EventRegistrationMailData["ticketQrCodes"];
+    if (action === "APROVAR" && issuedCodes.length > 0) {
+      ticketQrCodes = [];
+      for (const code of issuedCodes.slice(0, MAX_QR_PER_EMAIL)) {
+        try {
+          ticketQrCodes.push({ code, dataUrl: await ticketQrDataUrl(code) });
+        } catch (err) {
+          console.warn("[event-registration] QR não gerado para", code, err);
+        }
+      }
+      if (ticketQrCodes.length === 0) ticketQrCodes = undefined;
+    }
+
     const mailData: EventRegistrationMailData = {
       name: registration.holderName,
       eventTitle: event.title,
@@ -169,6 +191,7 @@ export async function PATCH(
       tickets: registration.items
         .map((item) => `${item.quantity} × ${item.ticketType.name}`)
         .join(", "),
+      ticketQrCodes,
     };
     const mail =
       action === "APROVAR"

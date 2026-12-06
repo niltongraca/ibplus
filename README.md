@@ -57,6 +57,19 @@ Se não houver IBAN nem entidade Multicaixa configurados, a página `/upgrade` a
 | `STRIPE_PRICE_PREMIUM` | ID do preço recorrente PREMIUM |
 | `STRIPE_PRICE_BUSINESS` | ID do preço recorrente BUSINESS |
 
+**Login com Google (opcional)**
+
+| Variável | Descrição |
+| --- | --- |
+| `GOOGLE_CLIENT_ID` | Client ID do cliente OAuth "Aplicação Web" no Google Cloud |
+| `GOOGLE_CLIENT_SECRET` | Client secret do mesmo cliente OAuth |
+| `GOOGLE_ALLOWED_DOMAIN` | Restringe o login a um domínio de email (opcional; ex.: `ibplus.co.ao`) |
+| `NEXT_PUBLIC_APP_URL` | URL pública da aplicação — usada como origem do `redirect_uri` |
+
+Sem `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`, o botão «Entrar com Google» não é apresentado. Contas já existentes com o mesmo email **nunca** são associadas apenas pelo email: é exigida a senha local actual antes de gravar a identidade Google. Configuração passo a passo em [`docs/google-login.md`](docs/google-login.md).
+
+> Ao actualizar uma instalação que já tenha contas locais, aplicar a migração `20261201120000_add_user_google_sub` antes do deploy (`prisma migrate deploy`).
+
 **Operacionais e integrações (opcionais)**
 
 | Variável | Descrição |
@@ -116,6 +129,7 @@ Validação de release: `npx tsc --noEmit` limpo, `npm run lint` sem erros (1 av
 
 - **Auditoria técnica** (itens por prioridade e estado): [`docs/auditoria-2026-09.md`](docs/auditoria-2026-09.md)
 - **Planos e upgrades** (cobrança manual, aprovação administrativa e reativação do Stripe): [`docs/upgrade-planos.md`](docs/upgrade-planos.md)
+- **Login com Google** (configuração OAuth, PKCE e comportamento de contas): [`docs/google-login.md`](docs/google-login.md)
 
 ---
 

@@ -159,6 +159,27 @@ export interface EventRegistrationMailData {
   reference: string;
   amount: string;
   tickets: string;
+  /** QR codes PNG em data-URL, um por bilhete emitido (apenas na aprovação). */
+  ticketQrCodes?: { code: string; dataUrl: string }[];
+}
+
+function ticketQrSection(qrs: EventRegistrationMailData["ticketQrCodes"]): string {
+  if (!qrs?.length) return "";
+  const items = qrs
+    .map(
+      (qr) => `
+        <div style="display:inline-block;margin:8px 12px;text-align:center">
+          <img src="${esc(qr.dataUrl)}" alt="QR do bilhete ${esc(qr.code)}" width="160" height="160" style="border:1px solid #e2e8f0;border-radius:8px;padding:4px;background:#ffffff" />
+          <div style="font-family:monospace;font-size:12px;color:#475569;margin-top:4px">${esc(qr.code)}</div>
+        </div>`
+    )
+    .join("");
+  return `
+    <div style="margin:20px 0;text-align:center">
+      <p style="color:#64748b;font-size:13px;margin-bottom:4px">Apresente um destes QR codes na entrada do evento.</p>
+      ${items}
+      <p style="color:#94a3b8;font-size:12px">O código em texto também é aceite no check-in.</p>
+    </div>`;
 }
 
 function eventMailBody(data: EventRegistrationMailData, message: string): string {
@@ -194,7 +215,8 @@ export function eventRegistrationApprovedEmail(
   return {
     subject: `Inscrição confirmada — ${data.eventTitle}`,
     html: baseHtml(
-      eventMailBody(data, "A sua inscrição foi confirmada e os seus bilhetes emitidos. Apresente o código no dia do evento.") +
+      eventMailBody(data, "A sua inscrição foi confirmada e os seus bilhetes emitidos. Apresente o QR code ou o código no dia do evento.") +
+        ticketQrSection(data.ticketQrCodes) +
         `<p style="text-align:center"><a href="${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/eventos" class="btn">Ver detalhes</a></p>`,
       "Inscrição confirmada"
     ),

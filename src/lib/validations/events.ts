@@ -5,6 +5,7 @@ import {
   TICKET_KINDS,
   TICKET_STATUSES,
 } from "@/config/events";
+import { parseTicketCodePayload } from "@/lib/ticketCodes";
 
 const optionalText = (max: number) => z.string().trim().max(max).optional().nullable();
 
@@ -114,12 +115,16 @@ export const ticketUpdateSchema = z.object({
 export type TicketUpdateInput = z.infer<typeof ticketUpdateSchema>;
 
 // ---- Check-in por código ----
+// O leitor de QR pode devolver o código simples ou um URL com `?code=`.
+// O transform normaliza ambos para o código canónico antes da consulta em BD.
 export const checkinSchema = z.object({
   code: z
     .string()
     .trim()
     .min(1, "Introduza o código do bilhete.")
-    .max(100, "O código é demasiado longo."),
+    .max(500, "O código é demasiado longo.")
+    .transform((value) => parseTicketCodePayload(value))
+    .refine((value): value is string => value !== null, "Código de bilhete inválido."),
 });
 export type CheckinInput = z.infer<typeof checkinSchema>;
 

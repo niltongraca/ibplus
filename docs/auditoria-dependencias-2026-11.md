@@ -54,14 +54,18 @@ O `zod` desta lista é uma cópia aninhada em `@vercel/cli-config` (4.1.11); a d
 
 `prisma` permanece em `dependencies` de propósito: no Prisma 7, `@prisma/client` depende de `prisma`, pelo que movê-lo para `devDependencies` não melhora a auditoria de produção e ainda pode quebrar builds que não instalam dependências de desenvolvimento.
 
+### Alerta publicado depois do relatório
+
+O aviso `GHSA-ghv9-86vm-4v8m` (`cross-spawn` 7.0.x, command injection no Windows) passou a constar do `npm audit` depois desta auditoria. A correção `7.1.2` é compatível com todas as faixas pedidas por `eslint`, `prisma`/`@prisma/dev` e `vercel`, pelo que foi fixada com `overrides.cross-spawn = "7.1.2"` no `package.json` (sem `--force` e sem downgrade). O `npm audit --omit=dev` volta a 7 high / 0 critical.
+
 ## Validação final
 
 Após cada migração, e de novo ao final:
 
-- `npm test` — 163 testes em 45 suítes, todos a passar.
+- `npm test` — 205 testes em 57 suítes, todos a passar.
 - `npx tsc --noEmit` — sem erros.
 - `npm run lint` — sem erros e sem avisos.
-- `npm run build` — 149/149 páginas geradas, sem avisos de convenções deprecadas.
+- `npm run build` — 153/153 páginas geradas, sem avisos de convenções deprecadas.
 
 ## Recomendações seguintes
 

@@ -22,7 +22,8 @@ export async function POST(request: Request) {
 
     const parsed = await parseBody(request, checkinSchema);
     if ("error" in parsed) return parsed.error;
-    const code = parsed.data.code.toUpperCase();
+    // Já normalizado pelo schema: código simples ou URL com `?code=` do QR.
+    const code = parsed.data.code;
 
     const ticket = await prisma.eventTicket.findFirst({
       where: { code, event: { companyId: user.companyId } },

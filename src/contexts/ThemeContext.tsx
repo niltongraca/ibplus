@@ -10,12 +10,14 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { getActiveSeasonalTheme, type SeasonalTheme } from "@/lib/themes";
 
 export type Theme = "light" | "dark" | "system";
 
 interface ThemeContextType {
   theme: Theme;
   resolvedTheme: "light" | "dark";
+  seasonalTheme: SeasonalTheme | null;
   toggle: () => void;
   setTheme: (t: Theme) => void;
 }
@@ -23,6 +25,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType>({
   theme: "system",
   resolvedTheme: "light",
+  seasonalTheme: null,
   toggle: () => {},
   setTheme: () => {},
 });
@@ -82,13 +85,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   const hydrated = stored !== undefined;
-  const theme: Theme = override ?? stored ?? "system";
+
+  // Tema comemorativo activo no momento (ex.: Natal entre 24 e 26 de dezembro).
+  // Derivado de forma pura para não usar efeitos com setState no render.
+  const seasonal = useMemo(() => getActiveSeasonalTheme(), []);
+
+  const theme: Theme = override ?? (seasonal ? "light" : stored ?? "system");
   const resolvedTheme: ResolvedTheme = theme === "system" ? systemTheme : theme;
 
-  // O efeito apenas sincroniza um sistema externo (a classe do <html>), sem setState.
   useEffect(() => {
+    const activeSeasonal = seasonal && !override ? seasonal : null;
+    document.documentElement.setAttribute("data-season", activeSeasonal?.id ?? "");
     document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
-  }, [resolvedTheme]);
+  }, [resolvedTheme, override, seasonal]);
 
   const setTheme = useCallback((t: Theme) => {
     setOverride(t);
@@ -101,8 +110,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [resolvedTheme, setTheme]);
 
   const value = useMemo(
-    () => ({ theme, resolvedTheme, toggle, setTheme }),
-    [theme, resolvedTheme, toggle, setTheme]
+    () => ({ theme, resolvedTheme, seasonalTheme: seasonal, toggle, setTheme }),
+    [theme, resolvedTheme, seasonal, toggle, setTheme]
   );
 
   // Evita flash de tema errado antes de hidratar (SSR).
