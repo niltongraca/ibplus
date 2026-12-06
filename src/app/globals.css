@@ -50,6 +50,85 @@
   --skeleton: rgba(148, 163, 184, 0.14);
 }
 
+/* ── Tema comemorativo: Natal (activo 24–26 de dezembro) ──
+   Paleta aplicada automaticamente quando a data comemorativa chega,
+   via atributo data-season no <html> (definido pelo ThemeContext). A
+   preferencia manual do utilizador tem precedencia sobre o tema automatico. */
+html[data-season="christmas"] {
+  --color-ib-primary: #14532d;
+  --color-ib-secondary: #166534;
+  --color-ib-accent: #dc2626;
+  --color-ib-accent-dark: #b91c1c;
+  --color-ib-light: #fca5a5;
+  --color-ib-success: #16a34a;
+  --color-ib-warning: #d97706;
+  --color-ib-danger: #dc2626;
+  --color-ib-surface: #fff7ed;
+  --color-ib-muted: #9a3412;
+  --color-ib-glass: rgba(255, 247, 237, 0.6);
+
+  --bg-primary: #fff7ed;
+  --bg-secondary: #ffedd5;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(220, 38, 38, 0.16);
+  --text-primary: #14532d;
+  --text-secondary: #7c2d12;
+  --text-muted: #9a3412;
+  --skeleton: rgba(220, 38, 38, 0.08);
+}
+
+html[data-season="christmas"] body {
+  background-color: #fff7ed;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(220, 38, 38, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(194, 65, 12, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="christmas"] .glass-card,
+html[data-season="christmas"] .glass-sidebar,
+html[data-season="christmas"] .glass-header,
+html[data-season="christmas"] .glass-input,
+html[data-season="christmas"] .glass-btn {
+  border-color: rgba(220, 38, 38, 0.14);
+}
+
+html[data-season="christmas"] .glass-btn {
+  background: rgba(220, 38, 38, 0.08);
+}
+
+html[data-season="christmas"] .glass-btn:hover {
+  background: rgba(220, 38, 38, 0.15);
+}
+
+html[data-season="christmas"] .glass-btn-primary {
+  background: #dc2626;
+}
+
+html[data-season="christmas"] .glass-btn-primary:hover {
+  background: #b91c1c;
+}
+
+html[data-season="christmas"] .glass-input:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+html[data-season="christmas"] .btn-secondary {
+  background-color: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.16);
+}
+
+html[data-season="christmas"] .btn-secondary:hover {
+  background-color: rgba(220, 38, 38, 0.14);
+}
+
+html[data-season="christmas"] .badge-info {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #f0f7ff;
