@@ -91,10 +91,18 @@ async function createGoogleUser(email: string, sub: string, profile: GoogleUserI
   });
 }
 
+// Apaga apenas os cookies temporários do OAuth (state/verifier/redirect).
+// NÃO apagar aqui o cookie de ligação: em `redirectToLink` é gravado depois
+// desta chamada e um delete posterior anularia o token recém-criado.
 function clearOAuthCookies(response: NextResponse): void {
   for (const name of Object.values(GOOGLE_OAUTH_COOKIES)) {
     response.cookies.delete(name);
   }
+}
+
+// Sucesso/falha terminais do fluxo: limpa também o cookie de ligação pendente.
+function clearAuthCookies(response: NextResponse): void {
+  clearOAuthCookies(response);
   response.cookies.delete(GOOGLE_LINK_COOKIE);
 }
 
@@ -113,6 +121,7 @@ function redirectToLink(
   loginUrl.searchParams.set("redirect", input.redirect);
 
   const response = NextResponse.redirect(loginUrl);
+  clearOAuthCookies(response);
   response.cookies.set(GOOGLE_LINK_COOKIE, createGoogleLinkToken(input), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -120,7 +129,6 @@ function redirectToLink(
     path: "/",
     maxAge: GOOGLE_LINK_MAX_AGE,
   });
-  clearOAuthCookies(response);
   return response;
 }
 
@@ -133,7 +141,7 @@ export async function GET(request: Request) {
   const appUrl = getAppUrl(request.url);
   const fail = (reason: string) => {
     const response = NextResponse.redirect(new URL(`/login?error=${reason}`, appUrl));
-    clearOAuthCookies(response);
+    clearAuthCookies(response);
     return response;
   };
 
@@ -157,7 +165,8 @@ export async function GET(request: Request) {
     const verifier = cookieStore.get(GOOGLE_OAUTH_COOKIES.verifier)?.value;
     if (!code || !verifier) return fail("google-invalid-request");
 
-    const redirect = safeRedirectPath(cookieStore.get(GOOGLE_OAUTH_COOKIES.redirect)?.value);
+    const requestedRedirect = cookieStore.get(GOOGLE_OAUTH_COOKIES.redirect)?.value;
+    const redirect = safeRedirectPath(requestedRedirect);
     const redirectUri = `${appUrl}/api/auth/google/callback`;
 
     const tokenResponse = await fetch(GOOGLE_TOKEN_ENDPOINT, {
@@ -212,6 +221,7 @@ export async function GET(request: Request) {
       where: { googleSub: sub },
       select: userSelect,
     });
+    let createdNow = false;
 
     if (!user) {
       const existingByEmail = await prisma.user.findUnique({
@@ -228,6 +238,7 @@ export async function GET(request: Request) {
 
       try {
         user = await createGoogleUser(email, sub, profile);
+        createdNow = true;
         const mail = welcomeEmail(user.name, user.accountType);
         await sendEmail(user.email, mail.subject, mail.html);
       } catch {
@@ -256,7 +267,12 @@ export async function GET(request: Request) {
       cargoLevel: ownerInfo.cargoLevel,
     });
 
-    const response = NextResponse.redirect(new URL(redirect, appUrl));
+    // Conta criada agora via Google não passou pelo assistente de cadastro:
+    // enviar primeiro para «Completar a Conta» (igual ao registo por email).
+    // Se o utilizador pediu explicitamente outro destino, esse é respeitado.
+    const destination = createdNow && !requestedRedirect ? "/gestao/configuracao" : redirect;
+
+    const response = NextResponse.redirect(new URL(destination, appUrl));
     response.cookies.set("ibplus_session", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -264,7 +280,7 @@ export async function GET(request: Request) {
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
     });
-    clearOAuthCookies(response);
+    clearAuthCookies(response);
     return response;
   } catch {
     return fail("google-auth-error");

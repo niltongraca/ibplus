@@ -12,5 +12,8 @@ next-env.d.ts
 .vercel
 .env*
 
+# Credenciais OAuth do Google (nunca versionar)
+client_secret_*.json
+
 .env.vercel
 .opencode/

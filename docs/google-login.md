@@ -37,13 +37,13 @@ Sem `GOOGLE_CLIENT_ID` **e** `GOOGLE_CLIENT_SECRET`, o botão «Entrar com Googl
 4. Se `GOOGLE_ALLOWED_DOMAIN` estiver definido, o email tem de terminar nesse domínio.
 5. O callback procura primeiro uma conta com o `sub` Google já ligado:
    - **Conta ligada** → emite logo `ibplus_session` (JWT HS256, 7 dias), com o plano efetivo da empresa e o cargo de dono quando aplicável.
-   - **Email novo** → cria conta local com `googleSub`, empresa própria e password aleatória; emite sessão.
+   - **Email novo** → cria conta local com `googleSub`, empresa própria e password aleatória; emite sessão e, por não ter passado pelo assistente de cadastro, abre directamente `/gestao/configuracao` (salvo `redirect` explícito).
    - **Email já existente sem ligação** → **não** associa nem autentica automaticamente. Guarda o perfil Google num cookie assinado (`ibplus_google_link`, 10 min) e abre `/login?googleLink=1`.
 6. Na página de login, o utilizador confirma a senha local. `POST /api/auth/google/link` valida CSRF, compara a senha, grava o `sub` (índice único) e emite a sessão.
 
 ## 4. Contas e segurança
 
-- **Conta nova:** é criado um `User` com o nome/avatar do perfil Google, `googleSub`, conta `EMPREENDEDOR`, empresa própria e password aleatória (impossível de usar). É enviado o email de boas-vindas se SMTP estiver configurado.
+- **Conta nova:** é criado um `User` com o nome/avatar do perfil Google, `googleSub`, conta `EMPREENDEDOR`, empresa própria e password aleatória (impossível de usar). É enviado o email de boas-vindas se SMTP estiver configurado. A sessão abre em `/gestao/configuracao`, onde a UI lista os passos em falta (avatar, capa, contacto, descrição, endereço, horários) e o banner global continua a lembrar o progresso.
 - **Conta existente com o mesmo email:** a Google prova o email (`email_verified`), mas **isso não basta para associar a conta**. É exigida a senha local existente; só depois essa senha é confirmada é que o `sub` Google é gravado em `User.googleSub` (único) e a sessão é emitida. A password, o plano e os dados existentes nunca são alterados. Se outro `sub` Google já estiver ligado ao mesmo email, o login é recusado com `google-account-conflict`.
 - **Depois de ligada:** entrar com a mesma conta Google não pede a senha local — o `sub` é a prova da ligação anterior.
 - **`state` + PKCE** impedem que um `code` intercetado ou um pedido forjado autentique o utilizador.
