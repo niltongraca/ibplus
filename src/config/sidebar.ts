@@ -24,6 +24,8 @@ import {
   Building2,
   BadgeCheck,
   Ticket,
+  HelpCircle,
+  LifeBuoy,
   type LucideIcon,
 } from "lucide-react";
 import type { FeatureKey } from "./permissions";
@@ -47,7 +49,9 @@ const CONFIG = "Configurações";
 
 const dashboardItem: SidebarItem = { label: "Dashboard", icon: LayoutDashboard, href: "/gestao/dashboard", feature: "dashboard" };
 const perfilItem: SidebarItem = { label: "Perfil", icon: Settings, href: "/gestao/perfil" };
-const configuracaoItem: SidebarItem = { label: "Configurações", icon: ClipboardCheck, href: "/gestao/configuracao" };
+const configuracaoItem: SidebarItem = { label: "Completar Conta", icon: ClipboardCheck, href: "/gestao/configuracao" };
+const ajudaItem: SidebarItem = { label: "Tutor & Ajuda", icon: HelpCircle, href: "/gestao/ajuda" };
+const suporteItem: SidebarItem = { label: "Reportar Problema", icon: LifeBuoy, href: "/gestao/suporte" };
 const relatorioItem: SidebarItem = { label: "Relatório", icon: BarChart3, href: "/gestao/relatorio", feature: "relatorios" };
 const cargosItem: SidebarItem = { label: "Cargos", icon: BadgeCheck, href: "/gestao/cargos", ownerOnly: true };
 const organizacoesItem: SidebarItem = { label: "Organizações", icon: Building2, href: "/gestao/organizacoes", ownerOnly: true };
@@ -73,7 +77,7 @@ const SIDEBAR_CONFIG: Record<string, SidebarGroup[]> = {
         { label: "Resumo Financeiro", icon: BarChart3, href: "/gestao/fluxo-caixa", feature: "fluxo-caixa" },
       ],
     },
-    { name: CONFIG, items: [perfilItem, configuracaoItem] },
+    { name: CONFIG, items: [perfilItem, configuracaoItem, ajudaItem, suporteItem] },
   ],
 
   EMPRESA: [
@@ -128,7 +132,7 @@ const SIDEBAR_CONFIG: Record<string, SidebarGroup[]> = {
         { label: "Campanhas", icon: Megaphone, href: "/marketing/campanhas", feature: "marketing" },
       ],
     },
-    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem] },
+    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem, ajudaItem, suporteItem] },
   ],
 
   ONG: [
@@ -154,7 +158,7 @@ const SIDEBAR_CONFIG: Record<string, SidebarGroup[]> = {
         { label: "Resumo Financeiro", icon: BarChart3, href: "/gestao/fluxo-caixa", feature: "fluxo-caixa" },
       ],
     },
-    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem] },
+    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem, ajudaItem, suporteItem] },
   ],
 
   ASSOCIACAO: [
@@ -173,7 +177,7 @@ const SIDEBAR_CONFIG: Record<string, SidebarGroup[]> = {
         { label: "Resumo Financeiro", icon: BarChart3, href: "/gestao/fluxo-caixa", feature: "fluxo-caixa" },
       ],
     },
-    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem] },
+    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem, ajudaItem, suporteItem] },
   ],
 
   EDUCACAO: [
@@ -192,7 +196,7 @@ const SIDEBAR_CONFIG: Record<string, SidebarGroup[]> = {
         { label: "Resumo Financeiro", icon: BarChart3, href: "/gestao/fluxo-caixa", feature: "fluxo-caixa" },
       ],
     },
-    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem] },
+    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem, ajudaItem, suporteItem] },
   ],
 
   COOPERATIVA: [
@@ -213,7 +217,7 @@ const SIDEBAR_CONFIG: Record<string, SidebarGroup[]> = {
         { label: "Resumo Financeiro", icon: BarChart3, href: "/gestao/fluxo-caixa", feature: "fluxo-caixa" },
       ],
     },
-    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem] },
+    { name: CONFIG, items: [perfilItem, configuracaoItem, organizacoesItem, ajudaItem, suporteItem] },
   ],
 };
 

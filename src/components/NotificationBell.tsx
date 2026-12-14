@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Bell, CheckCheck, Info, AlertTriangle, ShoppingCart, Users, Package, TrendingUp, Megaphone, ListChecks, ArrowRight } from "lucide-react";
+import { Bell, CheckCheck, Info, AlertTriangle, ShoppingCart, Users, Package, TrendingUp, Megaphone, ListChecks, ArrowRight, Sparkles, Wrench } from "lucide-react";
 import { NotificationBadge } from "@/components/ui/transitions/NotificationBadge";
 import { apiFetch } from "@/lib/api";
 
@@ -26,6 +26,17 @@ const typeIcons: Record<string, React.ReactNode> = {
   insight: <TrendingUp className="w-4 h-4 text-cyan-500" />,
   system: <Megaphone className="w-4 h-4 text-ib-accent" />,
   update: <ListChecks className="w-4 h-4 text-amber-500" />,
+  feature: <Sparkles className="w-4 h-4 text-indigo-500" />,
+  fix: <Wrench className="w-4 h-4 text-green-500" />,
+  improvement: <TrendingUp className="w-4 h-4 text-cyan-500" />,
+  notice: <Megaphone className="w-4 h-4 text-amber-500" />,
+};
+
+const typeLabels: Record<string, { label: string; className: string }> = {
+  feature: { label: "Nova funcionalidade", className: "text-indigo-600" },
+  fix: { label: "Correção de erro", className: "text-green-600" },
+  improvement: { label: "Melhoria", className: "text-cyan-600" },
+  notice: { label: "Aviso", className: "text-amber-600" },
 };
 
 function timeAgo(dateStr: string) {
@@ -121,6 +132,11 @@ export default function NotificationBell() {
                   <div className="min-w-0 flex-1">
                     <p className={`text-sm ${!n.read ? "font-semibold" : ""}`} style={{ color: "var(--text-primary)" }}>{n.title}</p>
                     {n.message && <p className="text-xs mt-0.5 line-clamp-2" style={{ color: "var(--text-muted)" }}>{n.message}</p>}
+                    {typeLabels[n.type] && !n.requiresUpdate && (
+                      <span className={`inline-flex items-center gap-1 mt-1 text-[10px] font-medium ${typeLabels[n.type].className}`}>
+                        {typeLabels[n.type].label}
+                      </span>
+                    )}
                     {n.requiresUpdate && (
                       <span className="inline-flex items-center gap-1 mt-1 text-[10px] font-medium text-amber-600">
                         <ListChecks className="w-3 h-3" /> Passos para actualizar a conta

@@ -16,7 +16,9 @@ interface StepItem {
 interface StepsData {
   steps: StepItem[];
   pending: number;
+  percent: number;
   completed: boolean;
+  nextStep: StepItem | null;
 }
 
 export function StepsBanner() {
@@ -47,7 +49,9 @@ export function StepsBanner() {
               Faltam {data.pending} {data.pending === 1 ? "passo" : "passos"} para completar a sua conta
             </p>
             <p className="text-xs text-amber-700 mt-0.5">
-              Com as novas funções do IBPlus é importante actualizar os seus dados.
+              {data.nextStep
+                ? `Próximo passo: ${data.nextStep.label}.`
+                : "Com as novas funções do IBPlus é importante actualizar os seus dados."}
             </p>
           </div>
         </div>

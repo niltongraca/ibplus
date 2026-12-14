@@ -11,15 +11,33 @@ interface Announcement {
   title: string;
   message: string | null;
   link: string | null;
+  type: string;
   requiresUpdate: boolean;
   createdAt: string;
 }
+
+const ANNOUNCEMENT_TYPE_OPTIONS = [
+  { value: "feature", label: "Nova funcionalidade", hint: "Algo novo que os utilizadores podem usar." },
+  { value: "fix", label: "Correção de erro", hint: "Um bug que foi corrigido." },
+  { value: "improvement", label: "Melhoria", hint: "Algo que já existia e ficou melhor." },
+  { value: "notice", label: "Aviso", hint: "Informação geral ou manutenção." },
+] as const;
+
+const TYPE_LABELS: Record<string, string> = {
+  feature: "Nova funcionalidade",
+  fix: "Correção de erro",
+  improvement: "Melhoria",
+  notice: "Aviso",
+  system: "Informativo",
+  update: "Actualização da conta",
+};
 
 export default function AdminAnuncios() {
   const { toast } = useToast();
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [link, setLink] = useState("");
+  const [type, setType] = useState<string>("feature");
   const [requiresUpdate, setRequiresUpdate] = useState(false);
   const [sending, setSending] = useState(false);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
@@ -43,12 +61,13 @@ export default function AdminAnuncios() {
       const res = await apiFetch<{ broadcast?: number }>("/api/admin/announcements", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, message, link, requiresUpdate }),
+        body: JSON.stringify({ title, message, link, type, requiresUpdate }),
       });
       setLastBroadcast(res.broadcast ?? 0);
       setTitle("");
       setMessage("");
       setLink("");
+      setType("feature");
       setRequiresUpdate(false);
       toast("Anúncio enviado a todas as empresas!", "success");
       const list = await apiFetch<{ announcements?: Announcement[] }>("/api/admin/announcements");
@@ -85,6 +104,21 @@ export default function AdminAnuncios() {
               placeholder="Ex.: Novas funções implementadas"
               className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ib-accent/40"
             />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-ib-primary mb-1">Tipo de anúncio</label>
+            <select
+              value={type}
+              onChange={(e) => setType(e.target.value)}
+              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ib-accent/40"
+            >
+              {ANNOUNCEMENT_TYPE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+            <p className="text-xs text-ib-muted mt-1">
+              {ANNOUNCEMENT_TYPE_OPTIONS.find((opt) => opt.value === type)?.hint}
+            </p>
           </div>
           <div>
             <label className="block text-sm font-medium text-ib-primary mb-1">Mensagem</label>
@@ -155,7 +189,7 @@ export default function AdminAnuncios() {
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-sm font-medium text-ib-primary">{a.title}</p>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium border shrink-0 ${a.requiresUpdate ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-blue-50 text-blue-700 border-blue-200"}`}>
-                    {a.requiresUpdate ? "Requer actualização" : "Informativo"}
+                    {a.requiresUpdate ? "Requer actualização" : TYPE_LABELS[a.type] || "Informativo"}
                   </span>
                 </div>
                 {a.message && <p className="text-xs text-ib-muted mt-1">{a.message}</p>}

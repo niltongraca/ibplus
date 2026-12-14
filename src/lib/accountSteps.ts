@@ -1,19 +1,24 @@
 import { prisma } from "@/lib/prisma";
 import { getAccountSteps as getAccountStepsConfig, isBusinessType, type StepContext } from "@/config/accountSteps";
 
+export interface AccountStepItem {
+  key: string;
+  label: string;
+  description: string;
+  icon: string;
+  tab: string;
+  done: boolean;
+}
+
 export interface AccountStepsResult {
-  steps: {
-    key: string;
-    label: string;
-    description: string;
-    icon: string;
-    tab: string;
-    done: boolean;
-  }[];
+  steps: AccountStepItem[];
   total: number;
   done: number;
   pending: number;
+  percent: number;
   completed: boolean;
+  /** Próximo passo pendente, para retomar a configuração num clique. */
+  nextStep: AccountStepItem | null;
 }
 
 export async function getAccountSteps(userId: string, accountType: string): Promise<AccountStepsResult> {
@@ -68,7 +73,7 @@ export async function getAccountSteps(userId: string, accountType: string): Prom
   });
 
   if (!user) {
-    return { steps: [], total: 0, done: 0, pending: 0, completed: true };
+    return { steps: [], total: 0, done: 0, pending: 0, percent: 100, completed: true, nextStep: null };
   }
 
   const ctx: StepContext = {
@@ -91,13 +96,17 @@ export async function getAccountSteps(userId: string, accountType: string): Prom
   }));
 
   const done = steps.filter((s) => s.done).length;
+  const total = steps.length;
+  const pending = total - done;
 
   return {
     steps,
-    total: steps.length,
+    total,
     done,
-    pending: steps.length - done,
-    completed: done === steps.length,
+    pending,
+    percent: total === 0 ? 100 : Math.round((done / total) * 100),
+    completed: pending === 0,
+    nextStep: steps.find((s) => !s.done) ?? null,
   };
 }
 

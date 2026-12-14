@@ -25,6 +25,7 @@ export async function POST(request: Request) {
     const parsed = await parseBody(request, announcementCreateSchema);
     if ("error" in parsed) return parsed.error;
     const { title, message, link, requiresUpdate } = parsed.data;
+    const type = parsed.data.type ?? (requiresUpdate ? "update" : "system");
 
     const companies = await prisma.company.findMany({ select: { id: true } });
 
@@ -33,6 +34,7 @@ export async function POST(request: Request) {
         title,
         message: message || null,
         link: link || null,
+        type,
         requiresUpdate,
         createdBy: user.id,
       },
@@ -42,7 +44,9 @@ export async function POST(request: Request) {
       await prisma.notification.createMany({
         data: companies.map((company) => ({
           companyId: company.id,
-          type: requiresUpdate ? "update" : "system",
+          // `update` faz o sino destacar o aviso como "passos para actualizar a conta";
+          // nos restantes casos preservamos o tipo escolhido (feature, fix, ...).
+          type: requiresUpdate ? "update" : type,
           title,
           message: message || null,
           link: link || null,

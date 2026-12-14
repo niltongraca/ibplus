@@ -62,6 +62,7 @@ model User {
   educationProfile EducationProfile?
   employees       Employee[]
   upgradeRequests UpgradeRequest[]
+  supportTickets  SupportTicket[]
 
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
@@ -192,6 +193,7 @@ opportunities       Opportunity[]
   invites             Invite[]
   quotes              Quote[]
   notifications       Notification[]
+  supportTickets      SupportTicket[]
   auditLogs           AuditLog[]
   transactions        Transaction[]
   reports             Report[]
@@ -768,9 +770,36 @@ model Announcement {
   title          String
   message        String?
   link           String?
+  type           String   @default("system")
   requiresUpdate Boolean  @default(false)
   createdBy      String?
   createdAt      DateTime @default(now())
+}
+
+// Pedidos de suporte / relatos de erros enviados pelos utilizadores.
+// Ficam guardados em base de dados e são encaminhados por email para a equipa
+// da IBUKA (desenvolvedora), para que nenhum relato se perca se o SMTP falhar.
+model SupportTicket {
+  id           String   @id @default(cuid())
+  ticketNumber String   @unique
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId    String?
+  company      Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  name         String
+  email        String
+  category     String
+  subject      String
+  message      String
+  pageUrl      String?
+  userAgent    String?
+  status       String   @default("ABERTO")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([companyId])
+  @@index([status])
+  @@index([userId])
 }
 
 // ---- Eventos & Bilhetes ----

@@ -25,7 +25,9 @@ interface StepsData {
   total: number;
   done: number;
   pending: number;
+  percent: number;
   completed: boolean;
+  nextStep: StepItem | null;
 }
 
 const stepIcons: Record<string, React.ReactNode> = {
@@ -52,6 +54,7 @@ export default function ConfiguracaoPage() {
   }, [user]);
 
   const steps = data?.steps || [];
+  const percent = data?.percent ?? 0;
 
   return (
     <div>
@@ -71,6 +74,33 @@ export default function ConfiguracaoPage() {
           <p className="text-sm text-ib-muted mt-1">Todos os passos foram concluídos. Aproveite as novas funções.</p>
         </div>
       ) : (
+        <>
+        {data && (
+          <div className="card p-5 mb-4">
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <p className="text-sm font-medium text-ib-primary">
+                {data.done} de {data.total} passos concluídos
+              </p>
+              <span className="text-lg font-bold text-ib-accent">{percent}%</span>
+            </div>
+            <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden">
+              <div className="h-full bg-ib-accent transition-all duration-500" style={{ width: `${percent}%` }} />
+            </div>
+            {data.nextStep && (
+              <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3 justify-between rounded-lg bg-ib-accent/5 border border-ib-accent/20 p-3">
+                <p className="text-sm text-ib-primary">
+                  <strong>Próximo passo:</strong> {data.nextStep.label}
+                </p>
+                <Link
+                  href={`/gestao/perfil?tab=${data.nextStep.tab}`}
+                  className="btn btn-primary shrink-0"
+                >
+                  Completar <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            )}
+          </div>
+        )}
         <div className="space-y-3">
           {steps.map((step) => (
             <div
@@ -99,6 +129,7 @@ export default function ConfiguracaoPage() {
             </div>
           ))}
         </div>
+        </>
       )}
 
       <div className="mt-6 bg-ib-accent/5 border border-ib-accent/20 rounded-xl p-4 text-sm text-ib-muted flex items-start gap-2">

@@ -251,6 +251,68 @@ export function eventRegistrationOrganizerNotice(
   };
 }
 
+export interface SupportTicketMailData {
+  ticketNumber: string;
+  category: string;
+  subject: string;
+  message: string;
+  name: string;
+  email: string;
+  accountType?: string | null;
+  companyName?: string | null;
+  userId?: string | null;
+  companyId?: string | null;
+  pageUrl?: string | null;
+  userAgent?: string | null;
+}
+
+const SUPPORT_CATEGORY_LABELS: Record<string, string> = {
+  BUG: "Erro / Bug",
+  ERRO_DADOS: "Erro em dados",
+  DESEMPENHO: "Desempenho / Lentidão",
+  SUGESTAO: "Sugestão de melhoria",
+  OUTRO: "Outro",
+};
+
+/**
+ * Email interno enviado para a equipe da IBUKA (desenvolvedora) quando um
+ * utilizador relata um erro pela zona de suporte da aplicação.
+ */
+export function supportTicketEmail(data: SupportTicketMailData): { subject: string; html: string } {
+  const category = SUPPORT_CATEGORY_LABELS[data.category] || data.category;
+  const rows: { label: string; value: string }[] = [
+    { label: "Nº do pedido", value: data.ticketNumber },
+    { label: "Categoria", value: category },
+    { label: "Utilizador", value: data.name },
+    { label: "Email", value: data.email },
+  ];
+  if (data.companyName) rows.push({ label: "Empresa", value: data.companyName });
+  if (data.accountType) rows.push({ label: "Tipo de conta", value: data.accountType });
+  if (data.userId) rows.push({ label: "ID do utilizador", value: data.userId });
+  if (data.companyId) rows.push({ label: "ID da empresa", value: data.companyId });
+  if (data.pageUrl) rows.push({ label: "Página", value: data.pageUrl });
+  if (data.userAgent) rows.push({ label: "Navegador", value: data.userAgent });
+
+  const table = rows
+    .map(
+      (row) => `<tr><td style="padding:6px 0;color:#64748b;vertical-align:top;width:130px">${esc(row.label)}</td><td style="padding:6px 0">${esc(row.value)}</td></tr>`
+    )
+    .join("");
+
+  return {
+    subject: `[IBPlus+] ${category} — ${data.subject} (${data.ticketNumber})`,
+    html: baseHtml(
+      `<h2 style="margin-top:0;color:#1e3a5f">Novo relato de suporte</h2>
+       <p>Um utilizador submeteu um relato pela zona de suporte do IBPlus+.</p>
+       <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px">${table}</table>
+       <h3 style="margin-bottom:6px;color:#1e3a5f">Descrição</h3>
+       <p style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;white-space:pre-wrap">${esc(data.message)}</p>
+       <p style="color:#94a3b8;font-size:13px">Responder diretamente ao utilizador: ${esc(data.email)}</p>`,
+      "Novo relato de suporte"
+    ),
+  };
+}
+
 export async function sendEmail(
   to: string,
   subject: string,

@@ -7,6 +7,7 @@ import {
   eventRegistrationApprovedEmail,
   eventRegistrationRejectedEmail,
   eventRegistrationOrganizerNotice,
+  supportTicketEmail,
 } from "./email";
 
 const registration = {
@@ -79,5 +80,39 @@ describe("templates de e-mail de inscrição em evento", () => {
     assert.match(notice.html, /EVT-ABCDEFGHIJ/);
     assert.match(notice.html, /pendente/i);
     assert.match(notice.html, /eventos\/event-1/);
+  });
+});
+
+describe("template de e-mail de suporte", () => {
+  const ticket = {
+    ticketNumber: "SUP-ABCDE-23456",
+    category: "BUG",
+    subject: "Erro ao emitir factura",
+    message: "Ao clicar em emitir aparece <erro>.",
+    name: "Ana & Companhia",
+    email: "ana@example.com",
+    companyName: "Loja <Central>",
+    pageUrl: "https://ibplus47.vercel.app/gestao/vendas",
+  };
+
+  it("inclui a referência, categoria e assunto", () => {
+    const { subject, html } = supportTicketEmail(ticket);
+    assert.match(subject, /SUP-ABCDE-23456/);
+    assert.match(subject, /Erro ao emitir factura/);
+    assert.match(html, /SUP-ABCDE-23456/);
+    assert.match(html, /Erro \/ Bug/);
+  });
+
+  it("escapa conteúdo submetido pelo utilizador", () => {
+    const { html } = supportTicketEmail(ticket);
+    assert.doesNotMatch(html, /<erro>/);
+    assert.doesNotMatch(html, /<Central>/);
+    assert.match(html, /&lt;erro&gt;/);
+    assert.match(html, /&lt;Central&gt;/);
+  });
+
+  it("mostra o email de resposta do utilizador", () => {
+    const { html } = supportTicketEmail(ticket);
+    assert.match(html, /ana@example.com/);
   });
 });

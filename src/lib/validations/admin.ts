@@ -40,13 +40,36 @@ export const reportGenerateSchema = z.object({
 export type ReportGenerateInput = z.infer<typeof reportGenerateSchema>;
 
 // ---- Anúncios (admin) ----
+// `type` define o ícone e a intenção do aviso no sino de notificações:
+//   feature      — nova funcionalidade
+//   fix          — correção de um erro/bug
+//   improvement  — melhoria de algo existente
+//   notice       — aviso geral
+export const ANNOUNCEMENT_TYPES = ["feature", "fix", "improvement", "notice", "system"] as const;
 export const announcementCreateSchema = z.object({
   title: z.string().trim().min(1, "O título é obrigatório.").max(300, "O título excede 300 caracteres."),
   message: z.string().trim().max(5000).optional().nullable(),
   link: z.string().trim().max(500).optional().nullable(),
+  type: z.enum(ANNOUNCEMENT_TYPES).optional(),
   requiresUpdate: z.boolean().optional(),
 });
 export type AnnouncementCreateInput = z.infer<typeof announcementCreateSchema>;
+
+// ---- Suporte / reclamação de erros (utilizador autenticado) ----
+export const SUPPORT_CATEGORIES = ["BUG", "ERRO_DADOS", "DESEMPENHO", "SUGESTAO", "OUTRO"] as const;
+export const supportTicketCreateSchema = z.object({
+  category: z.enum(SUPPORT_CATEGORIES, { message: "Escolha uma categoria válida." }),
+  subject: z.string().trim().min(3, "O assunto deve ter pelo menos 3 caracteres.").max(200, "O assunto excede 200 caracteres."),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Descreva o problema com pelo menos 10 caracteres.")
+    .max(5000, "A descrição excede 5000 caracteres."),
+  pageUrl: z.string().trim().max(1000).optional().nullable(),
+  name: z.string().trim().max(120).optional().nullable(),
+  email: z.string().trim().email("Email inválido.").max(150).optional().nullable(),
+});
+export type SupportTicketCreateInput = z.infer<typeof supportTicketCreateSchema>;
 
 // ---- Recursos (admin) ----
 export const resourceToggleSchema = z.object({
