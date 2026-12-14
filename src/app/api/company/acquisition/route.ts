@@ -39,9 +39,12 @@ export async function POST(request: Request) {
       if (!user.isOwner) {
         return NextResponse.json({ error: "Apenas o dono pode gerar o código de aquisição." }, { status: 403 });
       }
+      if (!user.companyId) {
+        return NextResponse.json({ error: "A sua conta não está associada a uma empresa." }, { status: 400 });
+      }
       const code = generateAcquisitionCode();
       await prisma.company.update({
-        where: { id: user.companyId! },
+        where: { id: user.companyId },
         data: { acquisitionCode: code },
       });
       await logAction("update", "company", user.companyId!, "Código de aquisição gerado", user);
@@ -81,6 +84,22 @@ export async function POST(request: Request) {
         });
       }
 
+      // `Employee.userId` é único em toda a tabela (um registo por utilizador).
+      // O registo da empresa de origem é desligado antes de criar o registo de
+      // dono na empresa adquirida; caso contrário, o `create` viola a chave
+      // única e a aquisição falha (500). O registo antigo fica como histórico
+      // da empresa de origem, mas sem acesso de login.
+      const linkedEmployee = await tx.employee.findUnique({
+        where: { userId: user.id },
+        select: { id: true, companyId: true },
+      });
+      if (linkedEmployee && linkedEmployee.companyId !== target.id) {
+        await tx.employee.update({
+          where: { id: linkedEmployee.id },
+          data: { userId: null, isOwner: false },
+        });
+      }
+
       // O utilizador passa a pertencer à empresa adquirida
       await tx.user.update({ where: { id: user.id }, data: { companyId: target.id } });
 
@@ -89,17 +108,30 @@ export async function POST(request: Request) {
         await tx.employee.update({ where: { id: previousOwner.id }, data: { isOwner: false } });
       }
 
+      // Garante um cargo de nível owner na empresa adquirida (empresas antigas
+      // podem não ter nenhum), para que o novo dono tenha as permissões certas.
+      let ownerCargo = await tx.cargo.findFirst({
+        where: { companyId: target.id, level: "owner", active: true },
+        orderBy: { isDefault: "desc" },
+      });
+      if (!ownerCargo) {
+        ownerCargo = await tx.cargo.upsert({
+          where: { companyId_name: { companyId: target.id, name: "Dono" } },
+          update: { level: "owner", active: true },
+          create: { companyId: target.id, name: "Dono", level: "owner", isDefault: false },
+        });
+      }
+
       // Cria ou actualiza o registo do novo dono na empresa adquirida
       const existingEmployee = await tx.employee.findFirst({
         where: { companyId: target.id, userId: user.id },
       });
       if (existingEmployee) {
-        await tx.employee.update({ where: { id: existingEmployee.id }, data: { isOwner: true } });
-      } else {
-        const ownerCargo = await tx.cargo.findFirst({
-          where: { companyId: target.id, level: "owner", active: true },
-          orderBy: { isDefault: "desc" },
+        await tx.employee.update({
+          where: { id: existingEmployee.id },
+          data: { isOwner: true, active: true, cargoId: ownerCargo.id },
         });
+      } else {
         await tx.employee.create({
           data: {
             companyId: target.id,
@@ -108,14 +140,21 @@ export async function POST(request: Request) {
             email: currentUser.email,
             phone: currentUser.phone,
             position: "Dono",
-            cargoId: ownerCargo?.id ?? null,
+            cargoId: ownerCargo.id,
             isOwner: true,
           },
         });
       }
 
-      // Código é de utilização única
-      await tx.company.update({ where: { id: target.id }, data: { acquisitionCode: null } });
+      // Código é de utilização única: a actualização condicional garante que
+      // dois pedidos concorrentes não resgatam o mesmo código.
+      const consumed = await tx.company.updateMany({
+        where: { id: target.id, acquisitionCode: code },
+        data: { acquisitionCode: null },
+      });
+      if (consumed.count === 0) {
+        throw new Error("Código de aquisição inválido ou já utilizado.");
+      }
     });
 
     await logAction("update", "company", target.id, `Empresa adquirida por ${currentUser.name} (código usado)`, user);

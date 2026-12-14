@@ -3,10 +3,12 @@
 import { useState, useEffect, useCallback } from "react";
 import { KeyRound, RefreshCcw, Copy, Check, ArrowLeftRight } from "lucide-react";
 import { useToast } from "@/components/Toast";
+import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
 
 export function AcquisitionSection() {
   const { toast } = useToast();
+  const { refresh: refreshAuth } = useAuth();
   const router = useRouter();
   const [code, setCode] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -72,6 +74,11 @@ export function AcquisitionSection() {
       if (!res.ok) throw new Error(d.error);
       setRedeemCode("");
       toast(`Empresa "${d.company?.name || ""}" adquirida com sucesso!`);
+      // O cookie de sessão já aponta para a empresa adquirida, mas o estado do
+      // AuthContext (sidebar/cabeçalho) foi carregado antes do resgate. Sem o
+      // refresh, a interface continuava a mostrar a empresa anterior.
+      await refreshAuth();
+      router.push("/gestao");
       router.refresh();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Erro ao processar a aquisição.");
