@@ -2,8 +2,22 @@
 // comemorativa (ex.: Natal, 24–26 de dezembro). O utilizador pode ainda
 // forçar manualmente um tema via localStorage (`ibplus_theme`), o que tem
 // precedência sobre o tema automático.
+//
+// Cada tema representa uma data comemorativa angolana. O intervalo
+// costuma ser o próprio dia (início = fim) ou 2–3 dias para festas
+// mais longas (ex.: Carnaval, Natal).
 
-export type SeasonalThemeId = "christmas";
+export type SeasonalThemeId =
+  | "christmas"
+  | "new-year"
+  | "armed-struggle"
+  | "carnival"
+  | "womens-day"
+  | "peace-day"
+  | "workers-day"
+  | "heroes-day"
+  | "all-souls"
+  | "independence";
 
 export interface SeasonalTheme {
   id: SeasonalThemeId;
@@ -17,6 +31,86 @@ export interface SeasonalTheme {
 }
 
 export const SEASONAL_THEMES: readonly SeasonalTheme[] = [
+  // Janeiro
+  {
+    id: "new-year",
+    name: "Ano Novo",
+    startMonth: 1,
+    startDay: 1,
+    endMonth: 1,
+    endDay: 1,
+  },
+  // Fevereiro
+  {
+    id: "armed-struggle",
+    name: "Início da Luta Armada",
+    startMonth: 2,
+    startDay: 4,
+    endMonth: 2,
+    endDay: 4,
+  },
+  {
+    id: "carnival",
+    name: "Carnaval",
+    startMonth: 2,
+    startDay: 16,
+    endMonth: 2,
+    endDay: 18,
+  },
+  // Março
+  {
+    id: "womens-day",
+    name: "Dia Internacional da Mulher",
+    startMonth: 3,
+    startDay: 8,
+    endMonth: 3,
+    endDay: 8,
+  },
+  // Abril
+  {
+    id: "peace-day",
+    name: "Dia da Paz",
+    startMonth: 4,
+    startDay: 4,
+    endMonth: 4,
+    endDay: 4,
+  },
+  // Maio
+  {
+    id: "workers-day",
+    name: "Dia do Trabalhador",
+    startMonth: 5,
+    startDay: 1,
+    endMonth: 5,
+    endDay: 1,
+  },
+  // Setembro
+  {
+    id: "heroes-day",
+    name: "Dia do Herói Nacional",
+    startMonth: 9,
+    startDay: 17,
+    endMonth: 9,
+    endDay: 17,
+  },
+  // Novembro
+  {
+    id: "all-souls",
+    name: "Dia dos Finados",
+    startMonth: 11,
+    startDay: 2,
+    endMonth: 11,
+    endDay: 2,
+  },
+  {
+    id: "independence",
+    name: "Dia da Independência",
+    startMonth: 11,
+    startDay: 11,
+    endMonth: 11,
+    endDay: 11,
+  },
+  // Dezembro
   {
     id: "christmas",
     name: "Natal",

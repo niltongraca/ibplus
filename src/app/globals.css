@@ -129,6 +129,699 @@ html[data-season="christmas"] .badge-info {
   color: #dc2626;
 }
 
+/* ── Tema comemorativo: Ano Novo (1 Janeiro) ──
+   Dourado e branco: celebração, fogo de artifício, novo começo. */
+html[data-season="new-year"] {
+  --color-ib-primary: #78350f;
+  --color-ib-secondary: #854d0e;
+  --color-ib-accent: #f59e0b;
+  --color-ib-accent-dark: #d97706;
+  --color-ib-light: #fde68a;
+  --color-ib-success: #10b981;
+  --color-ib-warning: #f59e0b;
+  --color-ib-danger: #ef4444;
+  --color-ib-surface: #fffbeb;
+  --color-ib-muted: #a16207;
+  --color-ib-glass: rgba(255, 251, 235, 0.6);
+
+  --bg-primary: #fffbeb;
+  --bg-secondary: #fef3c7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(245, 158, 11, 0.16);
+  --text-primary: #78350f;
+  --text-secondary: #a16207;
+  --text-muted: #92400e;
+  --skeleton: rgba(245, 158, 11, 0.08);
+}
+
+html[data-season="new-year"] body {
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(217, 119, 6, 0.07) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(253, 230, 138, 0.06) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="new-year"] .glass-card,
+html[data-season="new-year"] .glass-sidebar,
+html[data-season="new-year"] .glass-header,
+html[data-season="new-year"] .glass-input,
+html[data-season="new-year"] .glass-btn {
+  border-color: rgba(245, 158, 11, 0.14);
+}
+
+html[data-season="new-year"] .glass-btn {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+html[data-season="new-year"] .glass-btn:hover {
+  background: rgba(245, 158, 11, 0.15);
+}
+
+html[data-season="new-year"] .glass-btn-primary {
+  background: #f59e0b;
+}
+
+html[data-season="new-year"] .glass-btn-primary:hover {
+  background: #d97706;
+}
+
+html[data-season="new-year"] .glass-input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+html[data-season="new-year"] .btn-secondary {
+  background-color: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.16);
+}
+
+html[data-season="new-year"] .btn-secondary:hover {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+html[data-season="new-year"] .badge-info {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+/* ── Tema comemorativo: Início da Luta Armada (4 Fevereiro) ──
+   Vermelho e preto: cores da bandeira, luta pela libertação. */
+html[data-season="armed-struggle"] {
+  --color-ib-primary: #450a0a;
+  --color-ib-secondary: #7f1d1d;
+  --color-ib-accent: #dc2626;
+  --color-ib-accent-dark: #b91c1c;
+  --color-ib-light: #fca5a5;
+  --color-ib-success: #16a34a;
+  --color-ib-warning: #f59e0b;
+  --color-ib-danger: #dc2626;
+  --color-ib-surface: #fef2f2;
+  --color-ib-muted: #991b1b;
+  --color-ib-glass: rgba(254, 242, 242, 0.6);
+
+  --bg-primary: #fef2f2;
+  --bg-secondary: #fee2e2;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(220, 38, 38, 0.16);
+  --text-primary: #450a0a;
+  --text-secondary: #7f1d1d;
+  --text-muted: #991b1b;
+  --skeleton: rgba(220, 38, 38, 0.08);
+}
+
+html[data-season="armed-struggle"] body {
+  background-color: #fef2f2;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(220, 38, 38, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(127, 29, 29, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(252, 165, 165, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="armed-struggle"] .glass-card,
+html[data-season="armed-struggle"] .glass-sidebar,
+html[data-season="armed-struggle"] .glass-header,
+html[data-season="armed-struggle"] .glass-input,
+html[data-season="armed-struggle"] .glass-btn {
+  border-color: rgba(220, 38, 38, 0.14);
+}
+
+html[data-season="armed-struggle"] .glass-btn {
+  background: rgba(220, 38, 38, 0.08);
+}
+
+html[data-season="armed-struggle"] .glass-btn:hover {
+  background: rgba(220, 38, 38, 0.15);
+}
+
+html[data-season="armed-struggle"] .glass-btn-primary {
+  background: #dc2626;
+}
+
+html[data-season="armed-struggle"] .glass-btn-primary:hover {
+  background: #b91c1c;
+}
+
+html[data-season="armed-struggle"] .glass-input:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+html[data-season="armed-struggle"] .btn-secondary {
+  background-color: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.16);
+}
+
+html[data-season="armed-struggle"] .btn-secondary:hover {
+  background-color: rgba(220, 38, 38, 0.14);
+}
+
+html[data-season="armed-struggle"] .badge-info {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
+/* ── Tema comemorativo: Carnaval (16–18 Fevereiro) ──
+   Colorido e vibrante: festa, alegria, cultura. */
+html[data-season="carnival"] {
+  --color-ib-primary: #4c1d95;
+  --color-ib-secondary: #6d28d9;
+  --color-ib-accent: #ec4899;
+  --color-ib-accent-dark: #db2777;
+  --color-ib-light: #fbcfe8;
+  --color-ib-success: #22c55e;
+  --color-ib-warning: #f59e0b;
+  --color-ib-danger: #ef4444;
+  --color-ib-surface: #faf5ff;
+  --color-ib-muted: #a855f7;
+  --color-ib-glass: rgba(250, 245, 255, 0.6);
+
+  --bg-primary: #faf5ff;
+  --bg-secondary: #f3e8ff;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(236, 72, 153, 0.16);
+  --text-primary: #4c1d95;
+  --text-secondary: #6d28d9;
+  --text-muted: #a855f7;
+  --skeleton: rgba(236, 72, 153, 0.08);
+}
+
+html[data-season="carnival"] body {
+  background-color: #faf5ff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(236, 72, 153, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(109, 40, 217, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="carnival"] .glass-card,
+html[data-season="carnival"] .glass-sidebar,
+html[data-season="carnival"] .glass-header,
+html[data-season="carnival"] .glass-input,
+html[data-season="carnival"] .glass-btn {
+  border-color: rgba(236, 72, 153, 0.14);
+}
+
+html[data-season="carnival"] .glass-btn {
+  background: rgba(236, 72, 153, 0.08);
+}
+
+html[data-season="carnival"] .glass-btn:hover {
+  background: rgba(236, 72, 153, 0.15);
+}
+
+html[data-season="carnival"] .glass-btn-primary {
+  background: #ec4899;
+}
+
+html[data-season="carnival"] .glass-btn-primary:hover {
+  background: #db2777;
+}
+
+html[data-season="carnival"] .glass-input:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+}
+
+html[data-season="carnival"] .btn-secondary {
+  background-color: rgba(236, 72, 153, 0.08);
+  border-color: rgba(236, 72, 153, 0.16);
+}
+
+html[data-season="carnival"] .btn-secondary:hover {
+  background-color: rgba(236, 72, 153, 0.14);
+}
+
+html[data-season="carnival"] .badge-info {
+  background-color: rgba(236, 72, 153, 0.1);
+  color: #ec4899;
+}
+
+/* ── Tema comemorativo: Dia da Mulher (8 Março) ──
+   Rosa e roxo: feminilidade, força, igualdade. */
+html[data-season="womens-day"] {
+  --color-ib-primary: #831843;
+  --color-ib-secondary: #9d174d;
+  --color-ib-accent: #ec4899;
+  --color-ib-accent-dark: #db2777;
+  --color-ib-light: #fce7f3;
+  --color-ib-success: #10b981;
+  --color-ib-warning: #f59e0b;
+  --color-ib-danger: #ef4444;
+  --color-ib-surface: #fdf2f8;
+  --color-ib-muted: #be185d;
+  --color-ib-glass: rgba(253, 242, 248, 0.6);
+
+  --bg-primary: #fdf2f8;
+  --bg-secondary: #fce7f3;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(236, 72, 153, 0.16);
+  --text-primary: #831843;
+  --text-secondary: #9d174d;
+  --text-muted: #be185d;
+  --skeleton: rgba(236, 72, 153, 0.08);
+}
+
+html[data-season="womens-day"] body {
+  background-color: #fdf2f8;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(236, 72, 153, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(157, 23, 77, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(252, 231, 243, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="womens-day"] .glass-card,
+html[data-season="womens-day"] .glass-sidebar,
+html[data-season="womens-day"] .glass-header,
+html[data-season="womens-day"] .glass-input,
+html[data-season="womens-day"] .glass-btn {
+  border-color: rgba(236, 72, 153, 0.14);
+}
+
+html[data-season="womens-day"] .glass-btn {
+  background: rgba(236, 72, 153, 0.08);
+}
+
+html[data-season="womens-day"] .glass-btn:hover {
+  background: rgba(236, 72, 153, 0.15);
+}
+
+html[data-season="womens-day"] .glass-btn-primary {
+  background: #ec4899;
+}
+
+html[data-season="womens-day"] .glass-btn-primary:hover {
+  background: #db2777;
+}
+
+html[data-season="womens-day"] .glass-input:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+}
+
+html[data-season="womens-day"] .btn-secondary {
+  background-color: rgba(236, 72, 153, 0.08);
+  border-color: rgba(236, 72, 153, 0.16);
+}
+
+html[data-season="womens-day"] .btn-secondary:hover {
+  background-color: rgba(236, 72, 153, 0.14);
+}
+
+html[data-season="womens-day"] .badge-info {
+  background-color: rgba(236, 72, 153, 0.1);
+  color: #ec4899;
+}
+
+/* ── Tema comemorativo: Dia da Paz (4 Abril) ──
+   Azul e branco: paz, harmonia, reconciliação nacional. */
+html[data-season="peace-day"] {
+  --color-ib-primary: #1e3a5f;
+  --color-ib-secondary: #1e40af;
+  --color-ib-accent: #3b82f6;
+  --color-ib-accent-dark: #2563eb;
+  --color-ib-light: #bfdbfe;
+  --color-ib-success: #10b981;
+  --color-ib-warning: #f59e0b;
+  --color-ib-danger: #ef4444;
+  --color-ib-surface: #eff6ff;
+  --color-ib-muted: #1d4ed8;
+  --color-ib-glass: rgba(239, 246, 255, 0.6);
+
+  --bg-primary: #eff6ff;
+  --bg-secondary: #dbeafe;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(59, 130, 246, 0.16);
+  --text-primary: #1e3a5f;
+  --text-secondary: #1e40af;
+  --text-muted: #1d4ed8;
+  --skeleton: rgba(59, 130, 246, 0.08);
+}
+
+html[data-season="peace-day"] body {
+  background-color: #eff6ff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(59, 130, 246, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(30, 64, 175, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(191, 219, 254, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="peace-day"] .glass-card,
+html[data-season="peace-day"] .glass-sidebar,
+html[data-season="peace-day"] .glass-header,
+html[data-season="peace-day"] .glass-input,
+html[data-season="peace-day"] .glass-btn {
+  border-color: rgba(59, 130, 246, 0.14);
+}
+
+html[data-season="peace-day"] .glass-btn {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+html[data-season="peace-day"] .glass-btn:hover {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+html[data-season="peace-day"] .glass-btn-primary {
+  background: #3b82f6;
+}
+
+html[data-season="peace-day"] .glass-btn-primary:hover {
+  background: #2563eb;
+}
+
+html[data-season="peace-day"] .glass-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+html[data-season="peace-day"] .btn-secondary {
+  background-color: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.16);
+}
+
+html[data-season="peace-day"] .btn-secondary:hover {
+  background-color: rgba(59, 130, 246, 0.14);
+}
+
+html[data-season="peace-day"] .badge-info {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+/* ── Tema comemorativo: Dia do Trabalhador (1 Maio) ──
+   Vermelho e dourado: trabalho, conquistas laborais, solidariedade. */
+html[data-season="workers-day"] {
+  --color-ib-primary: #7f1d1d;
+  --color-ib-secondary: #991b1b;
+  --color-ib-accent: #f59e0b;
+  --color-ib-accent-dark: #d97706;
+  --color-ib-light: #fde68a;
+  --color-ib-success: #16a34a;
+  --color-ib-warning: #f59e0b;
+  --color-ib-danger: #ef4444;
+  --color-ib-surface: #fffbeb;
+  --color-ib-muted: #991b1b;
+  --color-ib-glass: rgba(255, 251, 235, 0.6);
+
+  --bg-primary: #fffbeb;
+  --bg-secondary: #fef3c7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(245, 158, 11, 0.16);
+  --text-primary: #7f1d1d;
+  --text-secondary: #991b1b;
+  --text-muted: #a16207;
+  --skeleton: rgba(245, 158, 11, 0.08);
+}
+
+html[data-season="workers-day"] body {
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(153, 27, 27, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(253, 230, 138, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="workers-day"] .glass-card,
+html[data-season="workers-day"] .glass-sidebar,
+html[data-season="workers-day"] .glass-header,
+html[data-season="workers-day"] .glass-input,
+html[data-season="workers-day"] .glass-btn {
+  border-color: rgba(245, 158, 11, 0.14);
+}
+
+html[data-season="workers-day"] .glass-btn {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+html[data-season="workers-day"] .glass-btn:hover {
+  background: rgba(245, 158, 11, 0.15);
+}
+
+html[data-season="workers-day"] .glass-btn-primary {
+  background: #f59e0b;
+}
+
+html[data-season="workers-day"] .glass-btn-primary:hover {
+  background: #d97706;
+}
+
+html[data-season="workers-day"] .glass-input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+html[data-season="workers-day"] .btn-secondary {
+  background-color: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.16);
+}
+
+html[data-season="workers-day"] .btn-secondary:hover {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+html[data-season="workers-day"] .badge-info {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+/* ── Tema comemorativo: Dia do Herói Nacional (17 Setembro) ──
+   Dourado e preto: homenagem a Agostinho Neto, fundador da nação. */
+html[data-season="heroes-day"] {
+  --color-ib-primary: #1a1a1a;
+  --color-ib-secondary: #374151;
+  --color-ib-accent: #f59e0b;
+  --color-ib-accent-dark: #d97706;
+  --color-ib-light: #fde68a;
+  --color-ib-success: #10b981;
+  --color-ib-warning: #f59e0b;
+  --color-ib-danger: #ef4444;
+  --color-ib-surface: #fffbeb;
+  --color-ib-muted: #4b5563;
+  --color-ib-glass: rgba(255, 251, 235, 0.6);
+
+  --bg-primary: #fffbeb;
+  --bg-secondary: #fef3c7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(245, 158, 11, 0.16);
+  --text-primary: #1a1a1a;
+  --text-secondary: #374151;
+  --text-muted: #4b5563;
+  --skeleton: rgba(245, 158, 11, 0.08);
+}
+
+html[data-season="heroes-day"] body {
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(55, 65, 81, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(253, 230, 138, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="heroes-day"] .glass-card,
+html[data-season="heroes-day"] .glass-sidebar,
+html[data-season="heroes-day"] .glass-header,
+html[data-season="heroes-day"] .glass-input,
+html[data-season="heroes-day"] .glass-btn {
+  border-color: rgba(245, 158, 11, 0.14);
+}
+
+html[data-season="heroes-day"] .glass-btn {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+html[data-season="heroes-day"] .glass-btn:hover {
+  background: rgba(245, 158, 11, 0.15);
+}
+
+html[data-season="heroes-day"] .glass-btn-primary {
+  background: #f59e0b;
+}
+
+html[data-season="heroes-day"] .glass-btn-primary:hover {
+  background: #d97706;
+}
+
+html[data-season="heroes-day"] .glass-input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+html[data-season="heroes-day"] .btn-secondary {
+  background-color: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.16);
+}
+
+html[data-season="heroes-day"] .btn-secondary:hover {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+html[data-season="heroes-day"] .badge-info {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+/* ── Tema comemorativo: Dia dos Finados (2 Novembro) ──
+   Roxo e branco: respeito, memória, saudade dos entes queridos. */
+html[data-season="all-souls"] {
+  --color-ib-primary: #3b0764;
+  --color-ib-secondary: #4c1d95;
+  --color-ib-accent: #a855f7;
+  --color-ib-accent-dark: #9333ea;
+  --color-ib-light: #e9d5ff;
+  --color-ib-success: #10b981;
+  --color-ib-warning: #f59e0b;
+  --color-ib-danger: #ef4444;
+  --color-ib-surface: #faf5ff;
+  --color-ib-muted: #7e22ce;
+  --color-ib-glass: rgba(250, 245, 255, 0.6);
+
+  --bg-primary: #faf5ff;
+  --bg-secondary: #f3e8ff;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(168, 85, 247, 0.16);
+  --text-primary: #3b0764;
+  --text-secondary: #4c1d95;
+  --text-muted: #7e22ce;
+  --skeleton: rgba(168, 85, 247, 0.08);
+}
+
+html[data-season="all-souls"] body {
+  background-color: #faf5ff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(168, 85, 247, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(76, 29, 149, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(233, 213, 255, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="all-souls"] .glass-card,
+html[data-season="all-souls"] .glass-sidebar,
+html[data-season="all-souls"] .glass-header,
+html[data-season="all-souls"] .glass-input,
+html[data-season="all-souls"] .glass-btn {
+  border-color: rgba(168, 85, 247, 0.14);
+}
+
+html[data-season="all-souls"] .glass-btn {
+  background: rgba(168, 85, 247, 0.08);
+}
+
+html[data-season="all-souls"] .glass-btn:hover {
+  background: rgba(168, 85, 247, 0.15);
+}
+
+html[data-season="all-souls"] .glass-btn-primary {
+  background: #a855f7;
+}
+
+html[data-season="all-souls"] .glass-btn-primary:hover {
+  background: #9333ea;
+}
+
+html[data-season="all-souls"] .glass-input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12);
+}
+
+html[data-season="all-souls"] .btn-secondary {
+  background-color: rgba(168, 85, 247, 0.08);
+  border-color: rgba(168, 85, 247, 0.16);
+}
+
+html[data-season="all-souls"] .btn-secondary:hover {
+  background-color: rgba(168, 85, 247, 0.14);
+}
+
+html[data-season="all-souls"] .badge-info {
+  background-color: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+}
+
+/* ── Tema comemorativo: Dia da Independência (11 Novembro) ──
+   Vermelho, amarelo e preto: bandeira nacional, soberania, orgulho. */
+html[data-season="independence"] {
+  --color-ib-primary: #450a0a;
+  --color-ib-secondary: #7f1d1d;
+  --color-ib-accent: #f59e0b;
+  --color-ib-accent-dark: #d97706;
+  --color-ib-light: #fde68a;
+  --color-ib-success: #16a34a;
+  --color-ib-warning: #f59e0b;
+  --color-ib-danger: #ef4444;
+  --color-ib-surface: #fef2f2;
+  --color-ib-muted: #991b1b;
+  --color-ib-glass: rgba(254, 242, 242, 0.6);
+
+  --bg-primary: #fef2f2;
+  --bg-secondary: #fee2e2;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(245, 158, 11, 0.16);
+  --text-primary: #450a0a;
+  --text-secondary: #7f1d1d;
+  --text-muted: #991b1b;
+  --skeleton: rgba(245, 158, 11, 0.08);
+}
+
+html[data-season="independence"] body {
+  background-color: #fef2f2;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(220, 38, 38, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(245, 158, 11, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(252, 165, 165, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+html[data-season="independence"] .glass-card,
+html[data-season="independence"] .glass-sidebar,
+html[data-season="independence"] .glass-header,
+html[data-season="independence"] .glass-input,
+html[data-season="independence"] .glass-btn {
+  border-color: rgba(220, 38, 38, 0.14);
+}
+
+html[data-season="independence"] .glass-btn {
+  background: rgba(220, 38, 38, 0.08);
+}
+
+html[data-season="independence"] .glass-btn:hover {
+  background: rgba(220, 38, 38, 0.15);
+}
+
+html[data-season="independence"] .glass-btn-primary {
+  background: #dc2626;
+}
+
+html[data-season="independence"] .glass-btn-primary:hover {
+  background: #b91c1c;
+}
+
+html[data-season="independence"] .glass-input:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+html[data-season="independence"] .btn-secondary {
+  background-color: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.16);
+}
+
+html[data-season="independence"] .btn-secondary:hover {
+  background-color: rgba(220, 38, 38, 0.14);
+}
+
+html[data-season="independence"] .badge-info {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #f0f7ff;
