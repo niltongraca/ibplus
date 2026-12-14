@@ -1,6 +1,14 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { SEASONAL_THEMES, getActiveSeasonalTheme, isSeasonalTheme } from "./themes";
+import {
+  SEASONAL_THEMES,
+  CAUSE_THEMES,
+  getActiveSeasonalTheme,
+  isSeasonalTheme,
+  isCauseTheme,
+  getCauseThemeById,
+  getSuggestedCauseTheme,
+} from "./themes";
 
 describe("themes", () => {
   it("devolve null quando não há tema comemorativo activo", () => {
@@ -54,5 +62,61 @@ describe("themes", () => {
     assert.equal(isSeasonalTheme("system"), false);
     assert.equal(isSeasonalTheme(null), false);
     assert.equal(isSeasonalTheme(undefined), false);
+  });
+
+  it("temas de causa: validação e pesquisa", () => {
+    assert.equal(isCauseTheme("november-blue"), true);
+    assert.equal(isCauseTheme("october-pink"), true);
+    assert.equal(isCauseTheme("september-yellow"), true);
+    assert.equal(isCauseTheme("invalid"), false);
+    assert.equal(isCauseTheme(null), false);
+    assert.equal(isCauseTheme(undefined), false);
+
+    const novemberBlue = getCauseThemeById("november-blue");
+    assert.ok(novemberBlue);
+    assert.equal(novemberBlue?.month, 11);
+    assert.equal(novemberBlue?.name, "Novembro Azul");
+
+    assert.equal(getCauseThemeById("invalid" as any), undefined);
+  });
+
+  it("tema de causa sugerido para o mês actual", () => {
+    // Novembro -> Novembro Azul (primeiro da lista para mês 11)
+    const suggested = getSuggestedCauseTheme(new Date(2026, 10, 15));
+    assert.ok(suggested);
+    assert.equal(suggested?.id, "november-blue");
+
+    // Outubro -> Outubro Rosa
+    const october = getSuggestedCauseTheme(new Date(2026, 9, 15));
+    assert.ok(october);
+    assert.equal(october?.id, "october-pink");
+
+    // Mês sem tema (não deveria acontecer, todos os meses têm)
+    const anyMonth = getSuggestedCauseTheme(new Date(2026, 5, 15)); // Junho
+    assert.ok(anyMonth);
+    assert.equal(anyMonth?.month, 6);
+  });
+
+  it("CAUSE_THEMES tem 25 entradas (alguns meses têm 2 ou 3 temas)", () => {
+    assert.equal(CAUSE_THEMES.length, 25);
+    // Meses com 3 temas: Março (3), Setembro (3). Outros têm 2.
+    const expectedPerMonth: Record<number, number> = {
+      1: 1,  // Janeiro Branco
+      2: 2,  // Fevereiro Roxo, Laranja
+      3: 3,  // Março Azul, Roxo, Amarelo
+      4: 2,  // Abril Azul, Verde
+      5: 2,  // Maio Amarelo, Vermelho
+      6: 2,  // Junho Vermelho, Laranja
+      7: 2,  // Julho Amarelo, Verde
+      8: 2,  // Agosto Dourado, Laranja
+      9: 3,  // Setembro Amarelo, Verde, Vermelho
+      10: 2, // Outubro Rosa, Verde
+      11: 2, // Novembro Azul, Roxo
+      12: 2, // Dezembro Vermelho, Laranja
+    };
+    for (let m = 1; m <= 12; m++) {
+      const count = CAUSE_THEMES.filter((t) => t.month === m).length;
+      assert.equal(count, expectedPerMonth[m], `Mês ${m} deve ter ${expectedPerMonth[m]} temas`);
+    }
   });
 });

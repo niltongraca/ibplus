@@ -19,6 +19,72 @@ export type SeasonalThemeId =
   | "all-souls"
   | "independence";
 
+// Temas opcionais de causas mensais (consciencialização) — o utilizador
+// escolhe se quer activar. Não são automáticos; ficam guardados em
+// localStorage `ibplus_cause_theme` e têm precedência sobre o tema
+// comemorativo automático, mas não sobre a preferência manual de cor.
+export type CauseThemeId =
+  | "january-white"      // Janeiro Branco – saúde mental
+  | "february-purple"    // Fevereiro Roxo – lúpus, fibromialgia, Alzheimer
+  | "february-orange"    // Fevereiro Laranja – leucemia
+  | "march-blue"         // Março Azul – câncer colorretal
+  | "march-purple"       // Março Roxo – epilepsia
+  | "march-yellow"       // Março Amarelo – endometriose
+  | "april-blue"         // Abril Azul – autismo
+  | "april-green"        // Abril Verde – segurança no trabalho
+  | "may-yellow"         // Maio Amarelo – trânsito
+  | "may-red"            // Maio Vermelho – hepatite
+  | "june-red"           // Junho Vermelho – doação de sangue
+  | "june-orange"        // Junho Laranja – anemia falciforme
+  | "july-yellow"        // Julho Amarelo – hepatites virais
+  | "july-green"         // Julho Verde – prevenção de acidentes
+  | "august-gold"        // Agosto Dourado – aleitamento materno
+  | "august-orange"      // Agosto Laranja – esclerose múltipla
+  | "september-yellow"   // Setembro Amarelo – prevenção do suicídio
+  | "september-green"    // Setembro Verde – doação de órgãos
+  | "september-red"      // Setembro Vermelho – doenças cardiovasculares
+  | "october-pink"       // Outubro Rosa – câncer de mama
+  | "october-green"      // Outubro Verde – síndrome de Down
+  | "november-blue"      // Novembro Azul – câncer de próstata
+  | "november-purple"    // Novembro Roxo – prematuridade
+  | "december-red"       // Dezembro Vermelho – HIV/AIDS
+  | "december-orange";   // Dezembro Laranja – câncer de pele
+
+export interface CauseTheme {
+  id: CauseThemeId;
+  name: string;
+  month: number; // 1–12, para sugestão automática no mês certo
+  description: string;
+}
+
+export const CAUSE_THEMES: readonly CauseTheme[] = [
+  { id: "january-white", name: "Janeiro Branco", month: 1, description: "Saúde mental e bem-estar emocional" },
+  { id: "february-purple", name: "Fevereiro Roxo", month: 2, description: "Lúpus, fibromialgia e Alzheimer" },
+  { id: "february-orange", name: "Fevereiro Laranja", month: 2, description: "Leucemia e doenças hematológicas" },
+  { id: "march-blue", name: "Março Azul", month: 3, description: "Câncer colorretal" },
+  { id: "march-purple", name: "Março Roxo", month: 3, description: "Epilepsia" },
+  { id: "march-yellow", name: "Março Amarelo", month: 3, description: "Endometriose" },
+  { id: "april-blue", name: "Abril Azul", month: 4, description: "Autismo e conscientização" },
+  { id: "april-green", name: "Abril Verde", month: 4, description: "Segurança e saúde no trabalho" },
+  { id: "may-yellow", name: "Maio Amarelo", month: 5, description: "Segurança no trânsito" },
+  { id: "may-red", name: "Maio Vermelho", month: 5, description: "Hepatites virais" },
+  { id: "june-red", name: "Junho Vermelho", month: 6, description: "Doação de sangue" },
+  { id: "june-orange", name: "Junho Laranja", month: 6, description: "Anemia falciforme" },
+  { id: "july-yellow", name: "Julho Amarelo", month: 7, description: "Hepatites virais" },
+  { id: "july-green", name: "Julho Verde", month: 7, description: "Prevenção de acidentes de trabalho" },
+  { id: "august-gold", name: "Agosto Dourado", month: 8, description: "Aleitamento materno" },
+  { id: "august-orange", name: "Agosto Laranja", month: 8, description: "Esclerose múltipla" },
+  { id: "september-yellow", name: "Setembro Amarelo", month: 9, description: "Prevenção do suicídio" },
+  { id: "september-green", name: "Setembro Verde", month: 9, description: "Doação de órgãos e tecidos" },
+  { id: "september-red", name: "Setembro Vermelho", month: 9, description: "Doenças cardiovasculares" },
+  { id: "october-pink", name: "Outubro Rosa", month: 10, description: "Câncer de mama" },
+  { id: "october-green", name: "Outubro Verde", month: 10, description: "Síndrome de Down" },
+  { id: "november-blue", name: "Novembro Azul", month: 11, description: "Câncer de próstata" },
+  { id: "november-purple", name: "Novembro Roxo", month: 11, description: "Prematuridade" },
+  { id: "december-red", name: "Dezembro Vermelho", month: 12, description: "HIV/AIDS" },
+  { id: "december-orange", name: "Dezembro Laranja", month: 12, description: "Câncer de pele" },
+];
+
 export interface SeasonalTheme {
   id: SeasonalThemeId;
   name: string;
@@ -146,4 +212,18 @@ export function getActiveSeasonalTheme(now: Date = new Date()): SeasonalTheme | 
 
 export function isSeasonalTheme(value: unknown): value is SeasonalThemeId {
   return typeof value === "string" && SEASONAL_THEMES.some((theme) => theme.id === value);
+}
+
+export function isCauseTheme(value: unknown): value is CauseThemeId {
+  return typeof value === "string" && CAUSE_THEMES.some((theme) => theme.id === value);
+}
+
+export function getCauseThemeById(id: CauseThemeId): CauseTheme | undefined {
+  return CAUSE_THEMES.find((theme) => theme.id === id);
+}
+
+export function getSuggestedCauseTheme(now: Date = new Date()): CauseTheme | null {
+  const month = now.getMonth() + 1;
+  const themesForMonth = CAUSE_THEMES.filter((t) => t.month === month);
+  return themesForMonth[0] ?? null;
 }

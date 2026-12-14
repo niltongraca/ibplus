@@ -10,24 +10,38 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { getActiveSeasonalTheme, type SeasonalTheme } from "@/lib/themes";
+import {
+  getActiveSeasonalTheme,
+  type SeasonalTheme,
+  type CauseThemeId,
+  CAUSE_THEMES,
+  isCauseTheme,
+} from "@/lib/themes";
 
-export type Theme = "light" | "dark" | "system";
+// Tema padrão é apenas "dark" — o utilizador pode alternar para "light"
+// se quiser, mas "system" e "light" deixam de ser opções automáticas.
+export type Theme = "dark" | "light";
 
 interface ThemeContextType {
   theme: Theme;
-  resolvedTheme: "light" | "dark";
+  resolvedTheme: "dark" | "light";
   seasonalTheme: SeasonalTheme | null;
+  causeTheme: CauseThemeId | null;
   toggle: () => void;
   setTheme: (t: Theme) => void;
+  setCauseTheme: (id: CauseThemeId | null) => void;
+  availableCauseThemes: readonly { id: CauseThemeId; name: string; month: number; description: string }[];
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "system",
-  resolvedTheme: "light",
+  theme: "dark",
+  resolvedTheme: "dark",
   seasonalTheme: null,
+  causeTheme: null,
   toggle: () => {},
   setTheme: () => {},
+  setCauseTheme: () => {},
+  availableCauseThemes: CAUSE_THEMES,
 });
 
 export function useTheme() {
@@ -35,12 +49,12 @@ export function useTheme() {
 }
 
 const STORAGE_KEY = "ibplus_theme";
-const DARK_QUERY = "(prefers-color-scheme: dark)";
-type ResolvedTheme = "light" | "dark";
+const CAUSE_STORAGE_KEY = "ibplus_cause_theme";
+type ResolvedTheme = "dark" | "light";
 
 function readStoredTheme(): Theme | null {
   const value = localStorage.getItem(STORAGE_KEY);
-  return value === "light" || value === "dark" ? value : null;
+  return value === "dark" || value === "light" ? value : null;
 }
 
 function subscribeStoredTheme(onChange: () => void) {
@@ -57,18 +71,22 @@ function getServerStoredTheme(): undefined {
   return undefined;
 }
 
-function subscribeSystemTheme(onChange: () => void) {
-  const mq = window.matchMedia(DARK_QUERY);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
+function readStoredCauseTheme(): CauseThemeId | null {
+  const value = localStorage.getItem(CAUSE_STORAGE_KEY);
+  return value && isCauseTheme(value) ? value : null;
 }
 
-function getSystemTheme(): ResolvedTheme {
-  return window.matchMedia(DARK_QUERY).matches ? "dark" : "light";
+function subscribeStoredCauseTheme(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
 }
 
-function getServerSystemTheme(): ResolvedTheme {
-  return "light";
+function getStoredCauseTheme(): CauseThemeId | null {
+  return readStoredCauseTheme();
+}
+
+function getServerStoredCauseTheme(): null {
+  return null;
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -78,10 +96,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     getStoredTheme,
     getServerStoredTheme
   );
-  const systemTheme = useSyncExternalStore<ResolvedTheme>(
-    subscribeSystemTheme,
-    getSystemTheme,
-    getServerSystemTheme
+  const [causeOverride, setCauseOverride] = useState<CauseThemeId | null>(null);
+  const storedCause = useSyncExternalStore<CauseThemeId | null>(
+    subscribeStoredCauseTheme,
+    getStoredCauseTheme,
+    getServerStoredCauseTheme
   );
 
   const hydrated = stored !== undefined;
@@ -90,28 +109,48 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // Derivado de forma pura para não usar efeitos com setState no render.
   const seasonal = useMemo(() => getActiveSeasonalTheme(), []);
 
-  const theme: Theme = override ?? (seasonal ? "light" : stored ?? "system");
-  const resolvedTheme: ResolvedTheme = theme === "system" ? systemTheme : theme;
+  // Tema de causa opcional escolhido pelo utilizador (prevalece sobre o sazonal).
+  const causeTheme = causeOverride ?? storedCause;
+
+  // Dark é o padrão; se o utilizador não escolheu nada, usa dark.
+  const theme: Theme = override ?? stored ?? "dark";
+  const resolvedTheme: ResolvedTheme = theme;
 
   useEffect(() => {
-    const activeSeasonal = seasonal && !override ? seasonal : null;
+    // Prioridade: causeTheme (escolha do utilizador) > seasonal (automático) > nenhum
+    const activeSeasonal = causeTheme ? null : seasonal;
     document.documentElement.setAttribute("data-season", activeSeasonal?.id ?? "");
+    document.documentElement.setAttribute("data-cause", causeTheme ?? "");
     document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
-  }, [resolvedTheme, override, seasonal]);
+  }, [resolvedTheme, causeTheme, seasonal]);
 
   const setTheme = useCallback((t: Theme) => {
     setOverride(t);
-    if (t === "system") localStorage.removeItem(STORAGE_KEY);
-    else localStorage.setItem(STORAGE_KEY, t);
+    localStorage.setItem(STORAGE_KEY, t);
+  }, []);
+
+  const setCauseTheme = useCallback((id: CauseThemeId | null) => {
+    setCauseOverride(id);
+    if (id) localStorage.setItem(CAUSE_STORAGE_KEY, id);
+    else localStorage.removeItem(CAUSE_STORAGE_KEY);
   }, []);
 
   const toggle = useCallback(() => {
-    setTheme(resolvedTheme === "light" ? "dark" : "light");
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
   }, [resolvedTheme, setTheme]);
 
   const value = useMemo(
-    () => ({ theme, resolvedTheme, seasonalTheme: seasonal, toggle, setTheme }),
-    [theme, resolvedTheme, seasonal, toggle, setTheme]
+    () => ({
+      theme,
+      resolvedTheme,
+      seasonalTheme: seasonal,
+      causeTheme,
+      toggle,
+      setTheme,
+      setCauseTheme,
+      availableCauseThemes: CAUSE_THEMES,
+    }),
+    [theme, resolvedTheme, seasonal, causeTheme, toggle, setTheme, setCauseTheme]
   );
 
   // Evita flash de tema errado antes de hidratar (SSR).

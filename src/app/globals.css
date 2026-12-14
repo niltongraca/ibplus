@@ -822,6 +822,833 @@ html[data-season="independence"] .badge-info {
   color: #dc2626;
 }
 
+/* ==========================================================================
+   TEMAS DE CAUSA MENSAIS (opcionais, escolha do utilizador)
+   Activados via atributo data-cause no <html> (definido pelo ThemeContext).
+   O utilizador escolhe em Definições > Tema de Causa.
+   ========================================================================== */
+
+/* ── Janeiro Branco – Saúde mental ── */
+html[data-cause="january-white"] {
+  --color-ib-primary: #1a1a2e;
+  --color-ib-secondary: #16213e;
+  --color-ib-accent: #e8e8e8;
+  --color-ib-accent-dark: #ffffff;
+  --color-ib-light: #f5f5f5;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #f8f9fa;
+  --color-ib-muted: #6b7280;
+  --color-ib-glass: rgba(248, 249, 250, 0.6);
+
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #f1f3f5;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --border-color: rgba(107, 114, 128, 0.16);
+  --text-primary: #1a1a2e;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --skeleton: rgba(107, 114, 128, 0.08);
+}
+
+html[data-cause="january-white"] body {
+  background-color: #f8f9fa;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(107, 114, 128, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(22, 33, 62, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(229, 229, 229, 0.03) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Fevereiro Roxo – Lúpus, Fibromialgia, Alzheimer ── */
+html[data-cause="february-purple"] {
+  --color-ib-primary: #2d1b4e;
+  --color-ib-secondary: #3d256b;
+  --color-ib-accent: #a855f7;
+  --color-ib-accent-dark: #9333ea;
+  --color-ib-light: #e9d5ff;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #faf5ff;
+  --color-ib-muted: #7e22ce;
+  --color-ib-glass: rgba(250, 245, 255, 0.6);
+  --bg-primary: #faf5ff;
+  --bg-secondary: #f3e8ff;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(168, 85, 247, 0.16);
+  --text-primary: #2d1b4e;
+  --text-secondary: #3d256b;
+  --text-muted: #7e22ce;
+  --skeleton: rgba(168, 85, 247, 0.08);
+}
+html[data-cause="february-purple"] body {
+  background-color: #faf5ff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(168, 85, 247, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(61, 37, 107, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(233, 213, 255, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Fevereiro Laranja – Leucemia ── */
+html[data-cause="february-orange"] {
+  --color-ib-primary: #7c2d12;
+  --color-ib-secondary: #9a3412;
+  --color-ib-accent: #fb923c;
+  --color-ib-accent-dark: #f97316;
+  --color-ib-light: #ffedd5;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fff7ed;
+  --color-ib-muted: #c2410c;
+  --color-ib-glass: rgba(255, 247, 237, 0.6);
+  --bg-primary: #fff7ed;
+  --bg-secondary: #ffedd5;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(251, 146, 60, 0.16);
+  --text-primary: #7c2d12;
+  --text-secondary: #9a3412;
+  --text-muted: #c2410c;
+  --skeleton: rgba(251, 146, 60, 0.08);
+}
+html[data-cause="february-orange"] body {
+  background-color: #fff7ed;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(251, 146, 60, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(154, 52, 18, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(255, 237, 213, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Março Azul – Câncer colorretal ── */
+html[data-cause="march-blue"] {
+  --color-ib-primary: #1e3a5f;
+  --color-ib-secondary: #1e40af;
+  --color-ib-accent: #3b82f6;
+  --color-ib-accent-dark: #2563eb;
+  --color-ib-light: #bfdbfe;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #eff6ff;
+  --color-ib-muted: #1d4ed8;
+  --color-ib-glass: rgba(239, 246, 255, 0.6);
+  --bg-primary: #eff6ff;
+  --bg-secondary: #dbeafe;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(59, 130, 246, 0.16);
+  --text-primary: #1e3a5f;
+  --text-secondary: #1e40af;
+  --text-muted: #1d4ed8;
+  --skeleton: rgba(59, 130, 246, 0.08);
+}
+html[data-cause="march-blue"] body {
+  background-color: #eff6ff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(59, 130, 246, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(30, 64, 175, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(191, 219, 254, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Março Roxo – Epilepsia ── */
+html[data-cause="march-purple"] {
+  --color-ib-primary: #2d1b4e;
+  --color-ib-secondary: #3d256b;
+  --color-ib-accent: #a855f7;
+  --color-ib-accent-dark: #9333ea;
+  --color-ib-light: #e9d5ff;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #faf5ff;
+  --color-ib-muted: #7e22ce;
+  --color-ib-glass: rgba(250, 245, 255, 0.6);
+  --bg-primary: #faf5ff;
+  --bg-secondary: #f3e8ff;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(168, 85, 247, 0.16);
+  --text-primary: #2d1b4e;
+  --text-secondary: #3d256b;
+  --text-muted: #7e22ce;
+  --skeleton: rgba(168, 85, 247, 0.08);
+}
+html[data-cause="march-purple"] body {
+  background-color: #faf5ff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(168, 85, 247, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(61, 37, 107, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(233, 213, 255, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Março Amarelo – Endometriose ── */
+html[data-cause="march-yellow"] {
+  --color-ib-primary: #713f12;
+  --color-ib-secondary: #854d0e;
+  --color-ib-accent: #f59e0b;
+  --color-ib-accent-dark: #d97706;
+  --color-ib-light: #fde68a;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fffbeb;
+  --color-ib-muted: #a16207;
+  --color-ib-glass: rgba(255, 251, 235, 0.6);
+  --bg-primary: #fffbeb;
+  --bg-secondary: #fef3c7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(245, 158, 11, 0.16);
+  --text-primary: #713f12;
+  --text-secondary: #854d0e;
+  --text-muted: #a16207;
+  --skeleton: rgba(245, 158, 11, 0.08);
+}
+html[data-cause="march-yellow"] body {
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(133, 77, 14, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(253, 230, 138, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Abril Azul – Autismo ── */
+html[data-cause="april-blue"] {
+  --color-ib-primary: #1e3a5f;
+  --color-ib-secondary: #1e40af;
+  --color-ib-accent: #3b82f6;
+  --color-ib-accent-dark: #2563eb;
+  --color-ib-light: #bfdbfe;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #eff6ff;
+  --color-ib-muted: #1d4ed8;
+  --color-ib-glass: rgba(239, 246, 255, 0.6);
+  --bg-primary: #eff6ff;
+  --bg-secondary: #dbeafe;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(59, 130, 246, 0.16);
+  --text-primary: #1e3a5f;
+  --text-secondary: #1e40af;
+  --text-muted: #1d4ed8;
+  --skeleton: rgba(59, 130, 246, 0.08);
+}
+html[data-cause="april-blue"] body {
+  background-color: #eff6ff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(59, 130, 246, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(30, 64, 175, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(191, 219, 254, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Abril Verde – Segurança no trabalho ── */
+html[data-cause="april-green"] {
+  --color-ib-primary: #14532d;
+  --color-ib-secondary: #166534;
+  --color-ib-accent: #22c55e;
+  --color-ib-accent-dark: #16a34a;
+  --color-ib-light: #dcfce7;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #f0fdf4;
+  --color-ib-muted: #15803d;
+  --color-ib-glass: rgba(240, 253, 244, 0.6);
+  --bg-primary: #f0fdf4;
+  --bg-secondary: #dcfce7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(34, 197, 94, 0.16);
+  --text-primary: #14532d;
+  --text-secondary: #166534;
+  --text-muted: #15803d;
+  --skeleton: rgba(34, 197, 94, 0.08);
+}
+html[data-cause="april-green"] body {
+  background-color: #f0fdf4;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(34, 197, 94, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(22, 101, 52, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(220, 252, 231, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Maio Amarelo – Trânsito ── */
+html[data-cause="may-yellow"] {
+  --color-ib-primary: #713f12;
+  --color-ib-secondary: #854d0e;
+  --color-ib-accent: #f59e0b;
+  --color-ib-accent-dark: #d97706;
+  --color-ib-light: #fde68a;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fffbeb;
+  --color-ib-muted: #a16207;
+  --color-ib-glass: rgba(255, 251, 235, 0.6);
+  --bg-primary: #fffbeb;
+  --bg-secondary: #fef3c7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(245, 158, 11, 0.16);
+  --text-primary: #713f12;
+  --text-secondary: #854d0e;
+  --text-muted: #a16207;
+  --skeleton: rgba(245, 158, 11, 0.08);
+}
+html[data-cause="may-yellow"] body {
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(133, 77, 14, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(253, 230, 138, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Maio Vermelho – Hepatites ── */
+html[data-cause="may-red"] {
+  --color-ib-primary: #450a0a;
+  --color-ib-secondary: #7f1d1d;
+  --color-ib-accent: #ef4444;
+  --color-ib-accent-dark: #dc2626;
+  --color-ib-light: #fee2e2;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fef2f2;
+  --color-ib-muted: #991b1b;
+  --color-ib-glass: rgba(254, 242, 242, 0.6);
+  --bg-primary: #fef2f2;
+  --bg-secondary: #fee2e2;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(239, 68, 68, 0.16);
+  --text-primary: #450a0a;
+  --text-secondary: #7f1d1d;
+  --text-muted: #991b1b;
+  --skeleton: rgba(239, 68, 68, 0.08);
+}
+html[data-cause="may-red"] body {
+  background-color: #fef2f2;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(239, 68, 68, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(127, 29, 29, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(254, 226, 226, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Junho Vermelho – Doação de sangue ── */
+html[data-cause="june-red"] {
+  --color-ib-primary: #450a0a;
+  --color-ib-secondary: #7f1d1d;
+  --color-ib-accent: #ef4444;
+  --color-ib-accent-dark: #dc2626;
+  --color-ib-light: #fee2e2;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fef2f2;
+  --color-ib-muted: #991b1b;
+  --color-ib-glass: rgba(254, 242, 242, 0.6);
+  --bg-primary: #fef2f2;
+  --bg-secondary: #fee2e2;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(239, 68, 68, 0.16);
+  --text-primary: #450a0a;
+  --text-secondary: #7f1d1d;
+  --text-muted: #991b1b;
+  --skeleton: rgba(239, 68, 68, 0.08);
+}
+html[data-cause="june-red"] body {
+  background-color: #fef2f2;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(239, 68, 68, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(127, 29, 29, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(254, 226, 226, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Junho Laranja – Anemia falciforme ── */
+html[data-cause="june-orange"] {
+  --color-ib-primary: #7c2d12;
+  --color-ib-secondary: #9a3412;
+  --color-ib-accent: #fb923c;
+  --color-ib-accent-dark: #f97316;
+  --color-ib-light: #ffedd5;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fff7ed;
+  --color-ib-muted: #c2410c;
+  --color-ib-glass: rgba(255, 247, 237, 0.6);
+  --bg-primary: #fff7ed;
+  --bg-secondary: #ffedd5;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(251, 146, 60, 0.16);
+  --text-primary: #7c2d12;
+  --text-secondary: #9a3412;
+  --text-muted: #c2410c;
+  --skeleton: rgba(251, 146, 60, 0.08);
+}
+html[data-cause="june-orange"] body {
+  background-color: #fff7ed;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(251, 146, 60, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(154, 52, 18, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(255, 237, 213, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Julho Amarelo – Hepatites virais ── */
+html[data-cause="july-yellow"] {
+  --color-ib-primary: #713f12;
+  --color-ib-secondary: #854d0e;
+  --color-ib-accent: #f59e0b;
+  --color-ib-accent-dark: #d97706;
+  --color-ib-light: #fde68a;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fffbeb;
+  --color-ib-muted: #a16207;
+  --color-ib-glass: rgba(255, 251, 235, 0.6);
+  --bg-primary: #fffbeb;
+  --bg-secondary: #fef3c7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(245, 158, 11, 0.16);
+  --text-primary: #713f12;
+  --text-secondary: #854d0e;
+  --text-muted: #a16207;
+  --skeleton: rgba(245, 158, 11, 0.08);
+}
+html[data-cause="july-yellow"] body {
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(133, 77, 14, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(253, 230, 138, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Julho Verde – Prevenção de acidentes ── */
+html[data-cause="july-green"] {
+  --color-ib-primary: #14532d;
+  --color-ib-secondary: #166534;
+  --color-ib-accent: #22c55e;
+  --color-ib-accent-dark: #16a34a;
+  --color-ib-light: #dcfce7;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #f0fdf4;
+  --color-ib-muted: #15803d;
+  --color-ib-glass: rgba(240, 253, 244, 0.6);
+  --bg-primary: #f0fdf4;
+  --bg-secondary: #dcfce7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(34, 197, 94, 0.16);
+  --text-primary: #14532d;
+  --text-secondary: #166534;
+  --text-muted: #15803d;
+  --skeleton: rgba(34, 197, 94, 0.08);
+}
+html[data-cause="july-green"] body {
+  background-color: #f0fdf4;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(34, 197, 94, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(22, 101, 52, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(220, 252, 231, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Agosto Dourado – Aleitamento materno ── */
+html[data-cause="august-gold"] {
+  --color-ib-primary: #713f12;
+  --color-ib-secondary: #854d0e;
+  --color-ib-accent: #f59e0b;
+  --color-ib-accent-dark: #d97706;
+  --color-ib-light: #fde68a;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fffbeb;
+  --color-ib-muted: #a16207;
+  --color-ib-glass: rgba(255, 251, 235, 0.6);
+  --bg-primary: #fffbeb;
+  --bg-secondary: #fef3c7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(245, 158, 11, 0.16);
+  --text-primary: #713f12;
+  --text-secondary: #854d0e;
+  --text-muted: #a16207;
+  --skeleton: rgba(245, 158, 11, 0.08);
+}
+html[data-cause="august-gold"] body {
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(133, 77, 14, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(253, 230, 138, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Agosto Laranja – Esclerose múltipla ── */
+html[data-cause="august-orange"] {
+  --color-ib-primary: #7c2d12;
+  --color-ib-secondary: #9a3412;
+  --color-ib-accent: #fb923c;
+  --color-ib-accent-dark: #f97316;
+  --color-ib-light: #ffedd5;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fff7ed;
+  --color-ib-muted: #c2410c;
+  --color-ib-glass: rgba(255, 247, 237, 0.6);
+  --bg-primary: #fff7ed;
+  --bg-secondary: #ffedd5;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(251, 146, 60, 0.16);
+  --text-primary: #7c2d12;
+  --text-secondary: #9a3412;
+  --text-muted: #c2410c;
+  --skeleton: rgba(251, 146, 60, 0.08);
+}
+html[data-cause="august-orange"] body {
+  background-color: #fff7ed;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(251, 146, 60, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(154, 52, 18, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(255, 237, 213, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Setembro Amarelo – Prevenção do suicídio ── */
+html[data-cause="september-yellow"] {
+  --color-ib-primary: #713f12;
+  --color-ib-secondary: #854d0e;
+  --color-ib-accent: #f59e0b;
+  --color-ib-accent-dark: #d97706;
+  --color-ib-light: #fde68a;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fffbeb;
+  --color-ib-muted: #a16207;
+  --color-ib-glass: rgba(255, 251, 235, 0.6);
+  --bg-primary: #fffbeb;
+  --bg-secondary: #fef3c7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(245, 158, 11, 0.16);
+  --text-primary: #713f12;
+  --text-secondary: #854d0e;
+  --text-muted: #a16207;
+  --skeleton: rgba(245, 158, 11, 0.08);
+}
+html[data-cause="september-yellow"] body {
+  background-color: #fffbeb;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(133, 77, 14, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(253, 230, 138, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Setembro Verde – Doação de órgãos ── */
+html[data-cause="september-green"] {
+  --color-ib-primary: #14532d;
+  --color-ib-secondary: #166534;
+  --color-ib-accent: #22c55e;
+  --color-ib-accent-dark: #16a34a;
+  --color-ib-light: #dcfce7;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #f0fdf4;
+  --color-ib-muted: #15803d;
+  --color-ib-glass: rgba(240, 253, 244, 0.6);
+  --bg-primary: #f0fdf4;
+  --bg-secondary: #dcfce7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(34, 197, 94, 0.16);
+  --text-primary: #14532d;
+  --text-secondary: #166534;
+  --text-muted: #15803d;
+  --skeleton: rgba(34, 197, 94, 0.08);
+}
+html[data-cause="september-green"] body {
+  background-color: #f0fdf4;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(34, 197, 94, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(22, 101, 52, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(220, 252, 231, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Setembro Vermelho – Doenças cardiovasculares ── */
+html[data-cause="september-red"] {
+  --color-ib-primary: #450a0a;
+  --color-ib-secondary: #7f1d1d;
+  --color-ib-accent: #ef4444;
+  --color-ib-accent-dark: #dc2626;
+  --color-ib-light: #fee2e2;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fef2f2;
+  --color-ib-muted: #991b1b;
+  --color-ib-glass: rgba(254, 242, 242, 0.6);
+  --bg-primary: #fef2f2;
+  --bg-secondary: #fee2e2;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(239, 68, 68, 0.16);
+  --text-primary: #450a0a;
+  --text-secondary: #7f1d1d;
+  --text-muted: #991b1b;
+  --skeleton: rgba(239, 68, 68, 0.08);
+}
+html[data-cause="september-red"] body {
+  background-color: #fef2f2;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(239, 68, 68, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(127, 29, 29, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(254, 226, 226, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Outubro Rosa – Câncer de mama ── */
+html[data-cause="october-pink"] {
+  --color-ib-primary: #831843;
+  --color-ib-secondary: #9d174d;
+  --color-ib-accent: #ec4899;
+  --color-ib-accent-dark: #db2777;
+  --color-ib-light: #fce7f3;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fdf2f8;
+  --color-ib-muted: #be185d;
+  --color-ib-glass: rgba(253, 242, 248, 0.6);
+  --bg-primary: #fdf2f8;
+  --bg-secondary: #fce7f3;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(236, 72, 153, 0.16);
+  --text-primary: #831843;
+  --text-secondary: #9d174d;
+  --text-muted: #be185d;
+  --skeleton: rgba(236, 72, 153, 0.08);
+}
+html[data-cause="october-pink"] body {
+  background-color: #fdf2f8;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(236, 72, 153, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(157, 23, 77, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(252, 231, 243, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Outubro Verde – Síndrome de Down ── */
+html[data-cause="october-green"] {
+  --color-ib-primary: #14532d;
+  --color-ib-secondary: #166534;
+  --color-ib-accent: #22c55e;
+  --color-ib-accent-dark: #16a34a;
+  --color-ib-light: #dcfce7;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #f0fdf4;
+  --color-ib-muted: #15803d;
+  --color-ib-glass: rgba(240, 253, 244, 0.6);
+  --bg-primary: #f0fdf4;
+  --bg-secondary: #dcfce7;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(34, 197, 94, 0.16);
+  --text-primary: #14532d;
+  --text-secondary: #166534;
+  --text-muted: #15803d;
+  --skeleton: rgba(34, 197, 94, 0.08);
+}
+html[data-cause="october-green"] body {
+  background-color: #f0fdf4;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(34, 197, 94, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(22, 101, 52, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(220, 252, 231, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Novembro Azul – Câncer de próstata ── */
+html[data-cause="november-blue"] {
+  --color-ib-primary: #1e3a5f;
+  --color-ib-secondary: #1e40af;
+  --color-ib-accent: #3b82f6;
+  --color-ib-accent-dark: #2563eb;
+  --color-ib-light: #bfdbfe;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #eff6ff;
+  --color-ib-muted: #1d4ed8;
+  --color-ib-glass: rgba(239, 246, 255, 0.6);
+  --bg-primary: #eff6ff;
+  --bg-secondary: #dbeafe;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(59, 130, 246, 0.16);
+  --text-primary: #1e3a5f;
+  --text-secondary: #1e40af;
+  --text-muted: #1d4ed8;
+  --skeleton: rgba(59, 130, 246, 0.08);
+}
+html[data-cause="november-blue"] body {
+  background-color: #eff6ff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(59, 130, 246, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(30, 64, 175, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(191, 219, 254, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Novembro Roxo – Prematuridade ── */
+html[data-cause="november-purple"] {
+  --color-ib-primary: #2d1b4e;
+  --color-ib-secondary: #3d256b;
+  --color-ib-accent: #a855f7;
+  --color-ib-accent-dark: #9333ea;
+  --color-ib-light: #e9d5ff;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #faf5ff;
+  --color-ib-muted: #7e22ce;
+  --color-ib-glass: rgba(250, 245, 255, 0.6);
+  --bg-primary: #faf5ff;
+  --bg-secondary: #f3e8ff;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(168, 85, 247, 0.16);
+  --text-primary: #2d1b4e;
+  --text-secondary: #3d256b;
+  --text-muted: #7e22ce;
+  --skeleton: rgba(168, 85, 247, 0.08);
+}
+html[data-cause="november-purple"] body {
+  background-color: #faf5ff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(168, 85, 247, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(61, 37, 107, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(233, 213, 255, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Dezembro Vermelho – HIV/AIDS ── */
+html[data-cause="december-red"] {
+  --color-ib-primary: #450a0a;
+  --color-ib-secondary: #7f1d1d;
+  --color-ib-accent: #ef4444;
+  --color-ib-accent-dark: #dc2626;
+  --color-ib-light: #fee2e2;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fef2f2;
+  --color-ib-muted: #991b1b;
+  --color-ib-glass: rgba(254, 242, 242, 0.6);
+  --bg-primary: #fef2f2;
+  --bg-secondary: #fee2e2;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(239, 68, 68, 0.16);
+  --text-primary: #450a0a;
+  --text-secondary: #7f1d1d;
+  --text-muted: #991b1b;
+  --skeleton: rgba(239, 68, 68, 0.08);
+}
+html[data-cause="december-red"] body {
+  background-color: #fef2f2;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(239, 68, 68, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(127, 29, 29, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(254, 226, 226, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* ── Dezembro Laranja – Câncer de pele ── */
+html[data-cause="december-orange"] {
+  --color-ib-primary: #7c2d12;
+  --color-ib-secondary: #9a3412;
+  --color-ib-accent: #fb923c;
+  --color-ib-accent-dark: #f97316;
+  --color-ib-light: #ffedd5;
+  --color-ib-success: #4ade80;
+  --color-ib-warning: #fbbf24;
+  --color-ib-danger: #f87171;
+  --color-ib-surface: #fff7ed;
+  --color-ib-muted: #c2410c;
+  --color-ib-glass: rgba(255, 247, 237, 0.6);
+  --bg-primary: #fff7ed;
+  --bg-secondary: #ffedd5;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(251, 146, 60, 0.16);
+  --text-primary: #7c2d12;
+  --text-secondary: #9a3412;
+  --text-muted: #c2410c;
+  --skeleton: rgba(251, 146, 60, 0.08);
+}
+html[data-cause="december-orange"] body {
+  background-color: #fff7ed;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(251, 146, 60, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(154, 52, 18, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(255, 237, 213, 0.05) 0%, transparent 40%);
+  color: var(--color-ib-primary);
+}
+
+/* Estilos comuns para todos os temas de causa (botões, inputs, badges) */
+html[data-cause] .glass-card,
+html[data-cause] .glass-sidebar,
+html[data-cause] .glass-header,
+html[data-cause] .glass-input,
+html[data-cause] .glass-btn {
+  border-color: var(--border-color);
+}
+
+html[data-cause] .glass-btn {
+  background: var(--color-ib-glass);
+}
+
+html[data-cause] .glass-btn:hover {
+  background: var(--border-color);
+}
+
+html[data-cause] .glass-btn-primary {
+  background: var(--color-ib-accent);
+}
+
+html[data-cause] .glass-btn-primary:hover {
+  background: var(--color-ib-accent-dark);
+}
+
+html[data-cause] .glass-input:focus {
+  border-color: var(--color-ib-accent);
+  box-shadow: 0 0 0 3px var(--color-ib-glass);
+}
+
+html[data-cause] .btn-secondary {
+  background-color: var(--color-ib-glass);
+  border-color: var(--border-color);
+}
+
+html[data-cause] .btn-secondary:hover {
+  background-color: var(--border-color);
+}
+
+html[data-cause] .badge-info {
+  background-color: var(--color-ib-glass);
+  color: var(--color-ib-accent);
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #f0f7ff;
